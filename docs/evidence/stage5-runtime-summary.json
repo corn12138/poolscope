@@ -1,0 +1,11 @@
+{
+  "scope": "Vercel runtime logs; bounded 30-minute query, limit 100; not a lifetime audit",
+  "records": 87,
+  "levels": {
+    "info": 87
+  },
+  "httpStatusCounts": {
+    "200": 75,
+    "429": 4
+  }
+}

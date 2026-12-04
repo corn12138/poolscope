@@ -1,0 +1,7 @@
+{
+  "scope": "Final Preview; bounded 15-minute log query, limit 100; not long-term monitoring",
+  "records": 3,
+  "levels": {
+    "info": 3
+  }
+}

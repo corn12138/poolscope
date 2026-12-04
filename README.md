@@ -10,6 +10,22 @@ Input a token mint, compare its price across indexed pools, inspect liquidity co
 
 本项目独立于 Dayxx 学习目录，所有新增代码位于 `hackathons/long-tail-2026/poolscope`。目标是有 2–3 年经验的 Web3 工程师能够解释、维护和部署的作品；当前不是已经通过生产上线验收的服务。
 
+## Preview and review materials
+
+Latest verified Preview: https://poolscope-7bxovgfsu-cornpeters-projects.vercel.app/ — **READY / preview**, source commit `8b51844`, React/Vite + Go Services. Vercel Authentication is currently required. This is not yet an anonymously accessible submission demo or a full-application Production release.
+
+Read the [PYUSD case study](docs/PYUSD研究案例.md), [downloaded English research brief](docs/evidence/stage6-preview-pyusd-brief.md), and [three-minute demo script](docs/demo-script-en.md). The script is ready to record; it is not a published video.
+
+```bash
+python3 scripts/reproduce-brief.py docs/evidence/stage6-preview-pyusd.json
+```
+
+This independent Python 3 standard-library calculation uses Decimal rather than the UI's BigInt implementation. It requires no credentials or network. Evidence files are frozen, unsigned observations, not current market prices.
+
+![Live research brief with CoinGecko attribution](docs/evidence/stage6-preview-brief.png)
+![Two real PYUSD observations compared by pool address](docs/evidence/stage6-preview-comparison.png)
+![390px mobile research brief](docs/evidence/stage6-mobile-brief.png)
+
 ## 本地启动
 
 要求 Node.js 26、npm、Go 1.26。运行共享状态测试还需要 `redis-server` 和 `redis-cli`（macOS 可通过 `brew install redis` 安装）；测试自行启动独立 Unix socket 实例，不使用或修改现有 Redis。首次启动会安装前端依赖并构建页面。
