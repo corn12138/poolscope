@@ -11,7 +11,7 @@ source-attributed research brief that another person can reproduce.
 [Watch the demo](https://poolscope-umber.vercel.app/demo/) ·
 [Verification workflow](https://github.com/corn12138/poolscope/actions/workflows/ci.yml)
 
-The public workspace is accessible without login. See the [release record](docs/阶段08-公开交付.md)
+The public workspace and **2:11 narrated video** are accessible without login. See the [release record](docs/阶段08-公开交付.md)
 for deployment, anonymous access, video and CI evidence. Publication is separate
 from the final hackathon submission.
 

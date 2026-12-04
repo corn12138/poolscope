@@ -52,13 +52,11 @@ exercise is represented as employment or a deployed customer system.
 
 ## Public-post draft — not posted
 
-A stable price can hide concentrated liquidity.
+Stable prices can hide concentrated liquidity.
 
-I built PoolScope for Long Tail: a Solana research workspace powered by
-@coingecko_api, with source-linked findings, independent mint checks and offline
-reproduction. Try the real PYUSD case—no wallet or login needed.
+I built PoolScope for Long Tail: Solana research with @coingecko_api, source-linked findings and offline reproduction.
 
-Demo: https://poolscope-umber.vercel.app/?lang=en
+Try: https://poolscope-umber.vercel.app/?lang=en
 Video: https://poolscope-umber.vercel.app/demo/
 Code: https://github.com/corn12138/poolscope
 

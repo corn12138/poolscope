@@ -1,0 +1,12 @@
+{
+  "deployment": "dpl_VV5BkcDDaB36cNpwT4qLZSxHQacJ",
+  "window": {
+    "start": "2026-12-04T11:28:08.027Z",
+    "end": "2026-12-04T11:48:08.027Z"
+  },
+  "records": 2,
+  "levels": {
+    "info": 2
+  },
+  "continuousMonitoring": false
+}

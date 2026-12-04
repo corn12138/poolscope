@@ -1,0 +1,103 @@
+{
+  "base": "https://poolscope-umber.vercel.app",
+  "authentication": "none: no cookies, Authorization, or bypass headers",
+  "requests": [
+    {
+      "path": "/?lang=en",
+      "status": 200,
+      "bytes": 635
+    },
+    {
+      "path": "/demo/",
+      "status": 200,
+      "bytes": 3291
+    },
+    {
+      "path": "/assets/index-CyxZKO0F.js",
+      "status": 200,
+      "bytes": 369606
+    },
+    {
+      "path": "/assets/index-DZYPYWMv.css",
+      "status": 200,
+      "bytes": 19000
+    },
+    {
+      "path": "/demo/video.css",
+      "status": 200,
+      "bytes": 2210
+    },
+    {
+      "path": "/demo/captions.vtt",
+      "status": 200,
+      "bytes": 2554
+    },
+    {
+      "path": "/demo/transcript.txt",
+      "status": 200,
+      "bytes": 2322
+    },
+    {
+      "path": "/demo/sample.json",
+      "status": 200,
+      "bytes": 7786
+    },
+    {
+      "path": "/demo/research-brief.md",
+      "status": 200,
+      "bytes": 7690
+    },
+    {
+      "path": "/demo/reproduction.html",
+      "status": 200,
+      "bytes": 1878
+    },
+    {
+      "path": "/demo/poolscope-demo.mp4",
+      "status": 200,
+      "bytes": 5171809
+    },
+    {
+      "path": "/demo/poolscope-demo.mp4",
+      "status": 206,
+      "bytes": 4096
+    },
+    {
+      "path": "/healthz",
+      "status": 200,
+      "bytes": 16
+    },
+    {
+      "path": "/api/v1/tokens/2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo/pools",
+      "status": 200,
+      "bytes": 5867
+    },
+    {
+      "path": "/api/v1/tokens/not-a-mint/pools",
+      "status": 400,
+      "bytes": 151
+    },
+    {
+      "path": "/.env",
+      "status": 200,
+      "privateFileProbe": true
+    },
+    {
+      "path": "/.git/config",
+      "status": 200,
+      "privateFileProbe": true
+    }
+  ],
+  "videoSha256": "f8b9e250d7e8ca276305f721474083ef9d7127b295ef9aab32ce13fbb0319f4b",
+  "videoBytesMatchRepository": true,
+  "rangeRequests": "206 with exact requested bytes",
+  "liveQuery": {
+    "source": "CoinGecko API",
+    "pools": 20,
+    "cacheState": "live",
+    "mintStatus": "verified",
+    "commitment": "finalized"
+  },
+  "privatePathResponses": "SPA fallback HTML identical to homepage, not environment or Git config files",
+  "servedFrontendAssetsMatchBuild": true
+}

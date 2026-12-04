@@ -1,0 +1,11 @@
+{
+  "id": "dpl_VV5BkcDDaB36cNpwT4qLZSxHQacJ",
+  "url": "poolscope-rfqanntpp-cornpeters-projects.vercel.app",
+  "target": "production",
+  "status": "READY",
+  "sourceCommit": "53cb1cae9ee3bd55479d04a74cffeb49f9b82501",
+  "publicUrl": "https://poolscope-umber.vercel.app",
+  "framework": "React/Vite + Go Services",
+  "remoteCommitVerified": true,
+  "readySubstate": "PROMOTED"
+}
