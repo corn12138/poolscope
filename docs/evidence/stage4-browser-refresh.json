@@ -1,0 +1,6 @@
+{
+  "before": "查询时间 2026-12-04T06:33:41.830Z · 与行情快照独立。权限已撤销也不等于代币安全。",
+  "evidence": "独立链上账户核验\nSOLANA JSON-RPC\nMint 基础结构已核验\nToken-2022\n\n已核对 Token-2022 基础 mint 结构，扩展转账规则未审计。\n\n网络\nSolana 主网\n请求确认级别\nfinalized\nRPC slot\n477,275,352\n代币精度\n6\n增发权限\nDRXA1…FwApX\n冻结权限\n2apBG…qYJjk\n\nToken-2022 扩展：mintCloseAuthority、permanentDelegate、transferFeeConfig、confidentialTransferMint、confidentialTransferFeeConfig、transferHook、metadataPointer、tokenMetadata。这里只核验基础账户结构，不验证扩展转账限制。\n\n查询时间 2026-12-04T06:36:30.131Z · 与行情快照独立。权限已撤销也不等于代币安全。",
+  "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+  "marketRows": 20
+}

@@ -1,0 +1,33 @@
+{
+  "mint": "11111111111111111111111111111111",
+  "symbol": "TOKEN",
+  "name": "未收录代币",
+  "pools": [],
+  "source": "CoinGecko API",
+  "sourceUrl": "https://www.coingecko.com/en/api",
+  "fetchedAt": "2026-12-04T06:29:41.718437Z",
+  "cacheState": "live",
+  "referencePool": "",
+  "referencePrice": null,
+  "totalLiquidity": null,
+  "topSharePct": null,
+  "maxDeviationPct": null,
+  "warnings": [],
+  "sampleLimit": 20,
+  "mintEvidence": {
+    "status": "not_mint",
+    "reason": "该账户不属于支持的 Token mint 类型。",
+    "network": "solana-mainnet",
+    "genesisHash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+    "commitment": "finalized",
+    "slot": 477273451,
+    "checkedAt": "2026-12-04T06:29:42.230353Z",
+    "owner": "NativeLoader1111111111111111111111111111111",
+    "program": "",
+    "decimals": null,
+    "supplyRaw": null,
+    "mintAuthority": null,
+    "freezeAuthority": null,
+    "extensions": []
+  }
+}

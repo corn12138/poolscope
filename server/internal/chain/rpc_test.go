@@ -70,11 +70,18 @@ func TestSeparatesMintFromAccountsAndUnknownResults(t *testing.T) {
 	}{
 		{"wallet", "not_mint", func(f map[string]any) { account(f)["owner"] = "11111111111111111111111111111111" }},
 		{"token-account", "not_mint", func(f map[string]any) { parsed(f)["type"] = "account" }},
+		{"multisig", "not_mint", func(f map[string]any) { parsed(f)["type"] = "multisig" }},
+		{"unsupported-parser-type", "unknown", func(f map[string]any) { parsed(f)["type"] = "future-account" }},
+		{"wrong-parser-cannot-prove-not-mint", "unknown", func(f map[string]any) {
+			parsed(f)["type"] = "account"
+			account(f)["data"].(map[string]any)["program"] = "wrong-parser"
+		}},
 		{"executable", "not_mint", func(f map[string]any) { account(f)["executable"] = true }},
 		{"uninitialized", "uninitialized", func(f map[string]any) { info(f)["isInitialized"] = false }},
 		{"null-observation", "not_found", func(f map[string]any) { f["value"] = nil }},
 		{"missing-value", "unknown", func(f map[string]any) { delete(f, "value") }},
 		{"missing-slot", "unknown", func(f map[string]any) { f["context"] = map[string]any{} }},
+		{"zero-slot", "unknown", func(f map[string]any) { f["context"] = map[string]any{"slot": 0} }},
 		{"base64-fallback", "unknown", func(f map[string]any) { account(f)["data"] = []string{"AA==", "base64"} }},
 		{"missing-authority-is-not-revoked", "unknown", func(f map[string]any) { delete(info(f), "mintAuthority") }},
 		{"invalid-authority", "unknown", func(f map[string]any) { info(f)["mintAuthority"] = "not-a-pubkey" }},

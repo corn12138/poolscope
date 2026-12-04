@@ -1,0 +1,9 @@
+{
+  "controlledFault": "unreachable RPC configuration, real CoinGecko market",
+  "evidence": "独立链上账户核验\nSOLANA JSON-RPC\n链上核验结果未知\n账户类型未确认\n\nRPC 查询超时，账户核验结果未知。\n\n网络\n未确认主网\n请求确认级别\nfinalized\nRPC slot\n未知\n代币精度\n未知\n增发权限\n未知\n冻结权限\n未知\n\n查询时间 2026-12-04T06:34:41.239Z · 与行情快照独立。权限已撤销也不等于代币安全。",
+  "marketRows": 20,
+  "falseVerified": false,
+  "requests": [
+    "/api/v1/tokens/So11111111111111111111111111111111111111112/pools"
+  ]
+}

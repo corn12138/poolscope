@@ -6,7 +6,7 @@ Input a token mint, compare its price across indexed pools, inspect liquidity co
 
 ## 当前状态
 
-池子比较、独立 mint 账户证据和本地快照对比已实现。赛事 API 申请已成功，官方 Analyst key 已配置在本地，CoinGecko Pro 已通过服务端、浏览器和真实导出验证。无凭据的干净 checkout 仍默认使用 GeckoTerminal 公共数据。Superteam Talent 资料已创建，作品尚未提交。
+池子比较、独立 mint 账户证据和本地快照对比已实现。赛事 API 申请已成功，官方 Analyst key 已配置在本地，CoinGecko Pro 已通过服务端、浏览器和真实导出验证。无凭据的干净 checkout 仍默认使用 GeckoTerminal 公共数据。Helius 独立服务端 key 已接入，Wrapped SOL、PYUSD Token-2022 和系统程序已通过真实主网核验。Superteam Talent 资料已创建，作品尚未提交。
 
 本项目独立于 Dayxx 学习目录，所有新增代码位于 `hackathons/long-tail-2026/poolscope`。目标是有 2–3 年经验的 Web3 工程师能够解释、维护和部署的作品；当前不是已经通过生产上线验收的服务。
 
@@ -44,7 +44,7 @@ DATA_PROVIDER=pro
 COINGECKO_API_KEY=replace_with_your_private_key
 LISTEN_ADDR=127.0.0.1:18087
 WEB_DIR=../web/dist
-SOLANA_RPC_URL=https://api.mainnet.solana.com
+SOLANA_RPC_URL=https://mainnet.helius-rpc.com/?api-key=replace_with_your_private_rpc_key
 ```
 
 重新运行启动脚本。`.env` 被 Git 和 Docker 排除，禁止把密钥写进 `VITE_*`、截图、仓库、录屏或聊天。未提供 key 的 Pro 配置会直接启动失败，不会自动降级到公共 API。
@@ -53,7 +53,7 @@ SOLANA_RPC_URL=https://api.mainnet.solana.com
 
 The product only queries the `solana` network. Mint addresses must decode to 32 bytes of Base58; this validates address syntax, not the existence or type of an onchain account. A pool's base/quote relationship must match the exact mint before its price is used. There are no wallet signing, custody or trade execution features. Market data comes from an indexer. An independent JSON-RPC check verifies the full mainnet genesis hash, then requests the mint account at finalized commitment and records its slot, timestamp, program, decimals, supply and authorities. Missing, blocked or malformed RPC responses remain unknown while usable market data stays visible. Token-2022 checks cover only base mint structure; extension rules and pool reserves are not independently verified.
 
-The default public Solana RPC is best-effort: the current local Go runtime received HTTP 403 from that endpoint. Configure an authorized dedicated HTTPS RPC through `SOLANA_RPC_URL` for deployment and re-verify a real mint. URLs may include private credentials; never log or export them. No automatic RPC failover is performed.
+The local service now uses an authorized Helius Free mainnet API key through `SOLANA_RPC_URL`. Wrapped SOL, PYUSD (Token-2022) and the system program passed real checks in the API, browser and container process. The default keyless public endpoint remains best-effort and was rejected by the local Go client. PublicNode also passed a diagnostic mint check; it is not an automatic fallback. URLs may include credentials and are never logged or exported. Helius Free provides account-scoped access and quotas, not a production uptime SLA. Configure and test secrets separately for each deployment.
 
 ## Engineering boundaries
 
@@ -71,7 +71,19 @@ The default public Solana RPC is best-effort: the current local Go runtime recei
 bash scripts/check.sh
 ```
 
-Includes Go vet/race tests, TypeScript checking, frontend lifecycle/contract tests, production build, formatting and npm audit. It does not assert that a live credential, remote CI or production deployment passed. See `docs/阶段03-快照对比.md` for current evidence; stage 01/02 records retain their historical scope.
+Includes Go vet/race tests, TypeScript checking, frontend lifecycle/contract tests, production build, formatting and npm audit. It does not assert that a live credential, remote CI or production deployment passed. See `docs/阶段04-RPC接入与验收.md` for current RPC evidence and `docs/阶段03-快照对比.md` for snapshot comparison. Earlier records retain their historical scope.
+
+## RPC deployment check
+
+```bash
+bash scripts/check-rpc.sh
+```
+
+Reads the same local `.env` as `start.sh`, builds `bin/rpc-check`, then checks Wrapped SOL, the [issuer-confirmed PYUSD mint](https://docs.paxos.com/guides/stablecoin/pyusd/mainnet) and the system program. Each JSON line contains address, expected status, pass/fail, elapsed time and the actual RPC evidence. Exit 0 means all observations matched; exit 1 means a query/result gate failed; exit 2 means invalid configuration/arguments. No RPC endpoint or key is printed. Unknown is always a failed gate.
+
+Run inside an existing container with `docker exec poolscope-local ./rpc-check`; add `-mint ADDRESS -expect not_mint` to test a non-mint account. These are bounded read-only calls. A successful observation is not a continuous availability guarantee or a token safety audit.
+
+The [Helius Free plan](https://www.helius.dev/docs/billing/plans) currently offers 1M monthly credits and 10 RPC requests/second. The app limits uncached loads to 20/minute/process, with two RPC calls per load. Keep a single replica until shared quotas are configured; inspect provider usage rather than assuming request counts equal credits. Before public deployment use a separate server key, a secret store, and an IP allowlist once fixed egress is known. Local development has no fixed egress allowlist. For rotation, validate the new key with this check, restart/redeploy, verify the UI/export, then revoke the previous key. Keep `/healthz` as liveness; run external dependency checks separately.
 
 ## Deployment
 
@@ -81,7 +93,7 @@ docker run --rm --name poolscope-local --read-only -p 127.0.0.1:18087:8080 --env
   -e LISTEN_ADDR=0.0.0.0:8080 -e WEB_DIR=/app/web/dist poolscope:local
 ```
 
-The runtime runs as a non-root user. `/healthz` is a process liveness endpoint, not a promise that the external provider is available. Logs contain request ID, method, HTTP status and duration, not keys or provider error bodies. Use a single replica until shared caching/quotas are introduced. Public deployment additionally needs TLS ingress, monitoring, budgets, restart/rollback validation and credential rotation. Docker build and local non-root/read-only runtime checks passed (see `docs/阶段02-链上证据.md`). On this Mac, the Docker Desktop start proxy stalled; the test container was started through the existing Engine raw socket. Cloud deployment and the Desktop proxy itself remain unverified. Docker build and cloud deployment are separate verification gates.
+The runtime runs as a non-root user. `/healthz` is a process liveness endpoint, not a promise that the external provider is available. Logs contain request ID, method, HTTP status and duration, not keys or provider error bodies. Use a single replica until shared caching/quotas are introduced. Public deployment additionally needs TLS ingress, monitoring, budgets, restart/rollback validation and credential rotation. The stage 04 image passed non-root/read-only internal HTTP and real Helius checks. On this Mac, the Docker Desktop start proxy stalled; the test container was started through the existing Engine raw socket. Host port 18090 returned an empty response even though internal HTTP worked. The native preview on 18087 works. Host-port forwarding and cloud ingress remain separate unresolved environment/deployment gates; do not treat internal container success as proof of public reachability.
 
 ## Submission
 

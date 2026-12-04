@@ -1,0 +1,326 @@
+{
+  "internalHealth": {
+    "status": "ok"
+  },
+  "hostHealth": {
+    "passed": false,
+    "errorType": "RemoteDisconnected"
+  },
+  "uid": "10001",
+  "readOnlyRootfs": true,
+  "image": "sha256:af77e3f348de124f83a316aad5d15823d269f8a28cafd049f4a13ef37385ff6a",
+  "hostPort": 18090,
+  "startup": "Desktop-created container, started via Engine raw socket",
+  "provider": "Helius Free mainnet",
+  "report": {
+    "mint": "So11111111111111111111111111111111111111112",
+    "symbol": "SOL",
+    "name": "Wrapped SOL",
+    "pools": [
+      {
+        "address": "2rf6SFCnqczznYW4ZZyF4xotCEkytbCDXuiZjM3XCgY5",
+        "name": "XMR / SOL",
+        "dex": "raydium-clmm",
+        "priceUsd": "66.008204142154070584999389421",
+        "liquidityUsd": "2168226235.1342",
+        "volume24hUsd": "1748110.06071944",
+        "deviationPct": "0.000000",
+        "sharePct": "20.8539"
+      },
+      {
+        "address": "BuUSrDuiEm6a2ARqvyuFeJLXBa33Hokj4mAHFBWYuHay",
+        "name": "MONERO / SOL",
+        "dex": "raydium-clmm",
+        "priceUsd": "67.288942257153655944436688651",
+        "liquidityUsd": "2162327484.3028",
+        "volume24hUsd": "2143302.24695968",
+        "deviationPct": "1.940271",
+        "sharePct": "20.7971"
+      },
+      {
+        "address": "EmcrVz9WW3pWc6Zty1QMQ76RCjHnSdNpj54Muv6NMvNp",
+        "name": "MONERO / SOL",
+        "dex": "raydium-clmm",
+        "priceUsd": "67.30431610477675469239989854",
+        "liquidityUsd": "2158003273.9574",
+        "volume24hUsd": "2815750.20924802",
+        "deviationPct": "1.963562",
+        "sharePct": "20.7556"
+      },
+      {
+        "address": "8cMgHPCdGTUxRgxtbBWss47dVK7Qeqi6F6Y4sPmDkatZ",
+        "name": "MONERO / SOL",
+        "dex": "raydium-clmm",
+        "priceUsd": "67.992515463613334339496782117",
+        "liquidityUsd": "2115836160.005",
+        "volume24hUsd": "2668930.18284138",
+        "deviationPct": "3.006159",
+        "sharePct": "20.3500"
+      },
+      {
+        "address": "9wMeqFAU2S3ac9qkzgfiVcw2T6d8NsEhpwQWkpwmqh9b",
+        "name": "XRP / SOL",
+        "dex": "raydium-clmm",
+        "priceUsd": "67.436893170432",
+        "liquidityUsd": "744078309.342",
+        "volume24hUsd": "1736679.06589768",
+        "deviationPct": "2.164411",
+        "sharePct": "7.1565"
+      },
+      {
+        "address": "3RmdxKBiVTj76sUQ49vdTYX9zzo1uyVPsWNgioiwrfQD",
+        "name": "NOF / SOL",
+        "dex": "pumpswap",
+        "priceUsd": "64.38616974843766677813610219472308749800115228",
+        "liquidityUsd": "285385825.2158",
+        "volume24hUsd": "159627.28120922",
+        "deviationPct": "-2.457322",
+        "sharePct": "2.7448"
+      },
+      {
+        "address": "5gD85Cqv6QMiY9S5JwcRHQb7Eps6LCpzJi9yFiCheSsD",
+        "name": "MOONBOY / SOL",
+        "dex": "raydium-clmm",
+        "priceUsd": "67.772269704473158409312948603",
+        "liquidityUsd": "162915376.6836",
+        "volume24hUsd": "459538.252224841",
+        "deviationPct": "2.672494",
+        "sharePct": "1.5669"
+      },
+      {
+        "address": "528RWpJhymsHWNVWiVkckeZVv9595drEJrFUYK7DH6u8",
+        "name": "KAS / SOL",
+        "dex": "raydium-clmm",
+        "priceUsd": "69.316942878338551732206656358",
+        "liquidityUsd": "162683967.8625",
+        "volume24hUsd": "269642.385331585",
+        "deviationPct": "5.012617",
+        "sharePct": "1.5647"
+      },
+      {
+        "address": "EqkK73VceziKT5Y1ZwY4MEp8ggMNFSkRDUUHQVSDZUt1",
+        "name": "NNGT / SOL",
+        "dex": "raydium-clmm",
+        "priceUsd": "65.965451418902586310962284715",
+        "liquidityUsd": "162475064.7013",
+        "volume24hUsd": "1612052.91728296",
+        "deviationPct": "-0.064769",
+        "sharePct": "1.5627"
+      },
+      {
+        "address": "A4zagFTqXkJhgz1PA6VDoxXuV1JqnS1K7uWNA9DoXLeY",
+        "name": "hbar / SOL",
+        "dex": "raydium-clmm",
+        "priceUsd": "68.095569879168441955531537848",
+        "liquidityUsd": "162433439.8658",
+        "volume24hUsd": "1732462.78321648",
+        "deviationPct": "3.162282",
+        "sharePct": "1.5623"
+      },
+      {
+        "address": "BJbkkbFao2ePCptuoMoRCeqJhLbFxXNF1QsGBQi3eh37",
+        "name": "jimmy / SOL",
+        "dex": "raydium-clmm",
+        "priceUsd": "68.32767043538",
+        "liquidityUsd": "62221578.7714",
+        "volume24hUsd": "408222.84389988",
+        "deviationPct": "3.513906",
+        "sharePct": "0.5984"
+      },
+      {
+        "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+        "name": "SOL / USDC",
+        "dex": "orca",
+        "priceUsd": "67.0530180213",
+        "liquidityUsd": "17460002.023",
+        "volume24hUsd": "226519943.590892",
+        "deviationPct": "1.582855",
+        "sharePct": "0.1679"
+      },
+      {
+        "address": "58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2",
+        "name": "SOL / USDC",
+        "dex": "raydium",
+        "priceUsd": "67.0465349639",
+        "liquidityUsd": "10115908.4237",
+        "volume24hUsd": "5015540.32588519",
+        "deviationPct": "1.573033",
+        "sharePct": "0.0973"
+      },
+      {
+        "address": "3ucNos4NbumPLZNWztqGHNFFgkHeRMBQAVemeeomsUxv",
+        "name": "SOL / USDC",
+        "dex": "raydium-clmm",
+        "priceUsd": "67.0598691006",
+        "liquidityUsd": "5259653.0901",
+        "volume24hUsd": "44299795.23964",
+        "deviationPct": "1.593234",
+        "sharePct": "0.0506"
+      },
+      {
+        "address": "CeaZcxBNLpJWtxzt58qQmfMBtJY8pQLvursXTJYGQpbN",
+        "name": "cbBTC / SOL",
+        "dex": "orca",
+        "priceUsd": "67.048949855118067030679770878",
+        "liquidityUsd": "4181539.768",
+        "volume24hUsd": "9092878.2124357",
+        "deviationPct": "1.576691",
+        "sharePct": "0.0402"
+      },
+      {
+        "address": "HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF",
+        "name": "WETH / SOL",
+        "dex": "orca",
+        "priceUsd": "67.05994007308303316181337175",
+        "liquidityUsd": "3777021.7588",
+        "volume24hUsd": "27441501.9837615",
+        "deviationPct": "1.593341",
+        "sharePct": "0.0363"
+      },
+      {
+        "address": "2TAgfogn8JRwwTnsGKUa6WUT5Xdv1iMEzfEDMor68X9C",
+        "name": "ZEC / SOL",
+        "dex": "orca",
+        "priceUsd": "67.05994007308303316181337175",
+        "liquidityUsd": "3487223.5944",
+        "volume24hUsd": "25064062.0509869",
+        "deviationPct": "1.593341",
+        "sharePct": "0.0335"
+      },
+      {
+        "address": "BGm1tav58oGcsQJehL9WXBFXF7D27vZsKefj4xJKD5Y",
+        "name": "SOL / USDC",
+        "dex": "meteora",
+        "priceUsd": "67.2492720646",
+        "liquidityUsd": "2701458.7657",
+        "volume24hUsd": "14464310.3905487",
+        "deviationPct": "1.880172",
+        "sharePct": "0.0260"
+      },
+      {
+        "address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+        "name": "SOL / USDC",
+        "dex": "meteora",
+        "priceUsd": "67.2947513702",
+        "liquidityUsd": "2302785.0595",
+        "volume24hUsd": "34475948.5635476",
+        "deviationPct": "1.949072",
+        "sharePct": "0.0221"
+      },
+      {
+        "address": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+        "name": "SOL / USDC",
+        "dex": "pancakeswap-v3-solana",
+        "priceUsd": "67.0598691006",
+        "liquidityUsd": "1359262.7904",
+        "volume24hUsd": "28146552.1481801",
+        "deviationPct": "1.593234",
+        "sharePct": "0.0131"
+      }
+    ],
+    "source": "CoinGecko API",
+    "sourceUrl": "https://www.coingecko.com/en/api",
+    "fetchedAt": "2026-12-04T06:33:30.464762755Z",
+    "cacheState": "live",
+    "referencePool": "2rf6SFCnqczznYW4ZZyF4xotCEkytbCDXuiZjM3XCgY5",
+    "referencePrice": "66.008204142154070584999389421",
+    "totalLiquidity": "10397231571.115400",
+    "topSharePct": "20.8539",
+    "maxDeviationPct": "5.012617",
+    "warnings": [],
+    "sampleLimit": 20,
+    "mintEvidence": {
+      "status": "verified",
+      "reason": "已核对主网 mint 基础结构；不代表价格、资金或代币安全已验证。",
+      "network": "solana-mainnet",
+      "genesisHash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+      "commitment": "finalized",
+      "slot": 477274525,
+      "checkedAt": "2026-12-04T06:33:30.820344755Z",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "program": "Token Program",
+      "decimals": 9,
+      "supplyRaw": "0",
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "extensions": []
+    }
+  },
+  "rpcChecks": [
+    {
+      "address": "So11111111111111111111111111111111111111112",
+      "expectedStatus": "verified",
+      "passed": true,
+      "durationMs": 2444,
+      "evidence": {
+        "status": "verified",
+        "reason": "已核对主网 mint 基础结构；不代表价格、资金或代币安全已验证。",
+        "network": "solana-mainnet",
+        "genesisHash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+        "commitment": "finalized",
+        "slot": 477274538,
+        "checkedAt": "2026-12-04T06:33:33.43857309Z",
+        "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "program": "Token Program",
+        "decimals": 9,
+        "supplyRaw": "0",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": []
+      }
+    },
+    {
+      "address": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+      "expectedStatus": "verified",
+      "passed": true,
+      "durationMs": 2446,
+      "evidence": {
+        "status": "verified",
+        "reason": "已核对 Token-2022 基础 mint 结构，扩展转账规则未审计。",
+        "network": "solana-mainnet",
+        "genesisHash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+        "commitment": "finalized",
+        "slot": 477274550,
+        "checkedAt": "2026-12-04T06:33:36.059321716Z",
+        "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+        "program": "Token-2022",
+        "decimals": 6,
+        "supplyRaw": "722170946329334",
+        "mintAuthority": "DRXA1H9SjZPyPCEeuAWpfwk8GqVW6dZsKFAtdfpFwApX",
+        "freezeAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+        "extensions": [
+          "mintCloseAuthority",
+          "permanentDelegate",
+          "transferFeeConfig",
+          "confidentialTransferMint",
+          "confidentialTransferFeeConfig",
+          "transferHook",
+          "metadataPointer",
+          "tokenMetadata"
+        ]
+      }
+    },
+    {
+      "address": "11111111111111111111111111111111",
+      "expectedStatus": "not_mint",
+      "passed": true,
+      "durationMs": 2447,
+      "evidence": {
+        "status": "not_mint",
+        "reason": "该账户不属于支持的 Token mint 类型。",
+        "network": "solana-mainnet",
+        "genesisHash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+        "commitment": "finalized",
+        "slot": 477274562,
+        "checkedAt": "2026-12-04T06:33:38.679696634Z",
+        "owner": "NativeLoader1111111111111111111111111111111",
+        "program": "",
+        "decimals": null,
+        "supplyRaw": null,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "extensions": []
+      }
+    }
+  ]
+}
