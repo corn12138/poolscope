@@ -47,7 +47,11 @@ export function analyzePools(pools: Pool[]) {
   // Address ordering gives ties a stable witness independent of provider order.
   amounts.sort((a, b) =>
     a.value === b.value
-      ? a.pool.address.localeCompare(b.pool.address)
+      ? a.pool.address < b.pool.address
+        ? -1
+        : a.pool.address > b.pool.address
+          ? 1
+          : 0
       : a.value > b.value
         ? -1
         : 1,
