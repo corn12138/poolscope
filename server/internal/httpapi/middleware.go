@@ -39,6 +39,8 @@ func middleware(next http.Handler, options ...Options) http.Handler {
 		if strings.HasPrefix(r.URL.Path, "/api/") {
 			ip, err := clientIP(r, opts.TrustVercel)
 			if err != nil {
+				// Presence/counts diagnose ingress integration without logging raw IPs.
+				slog.Warn("client_identity_invalid", "request_id", requestID, "trusted_vercel", opts.TrustVercel, "canonical_present", r.Header.Get("X-Vercel-Forwarded-For") != "", "forwarded_entries", len(strings.Split(r.Header.Get("X-Forwarded-For"), ",")))
 				writeError(out, r, err)
 				return
 			}

@@ -20,10 +20,11 @@ type Options struct {
 
 func clientIP(r *http.Request, trustVercel bool) (string, error) {
 	host, _, _ := net.SplitHostPort(r.RemoteAddr)
-	// Vercel overwrites this header at its public ingress. Enable only inside
-	// Vercel; ordinary local/reverse-proxy requests cannot opt in via headers.
+	// Vercel's canonical header preserves the ingress identity when internal
+	// proxies append hops to X-Forwarded-For. Trust it only in Vercel runtime;
+	// do not fall back to an ambiguous proxy chain or a caller-supplied header.
 	if trustVercel {
-		host = r.Header.Get("X-Forwarded-For")
+		host = r.Header.Get("X-Vercel-Forwarded-For")
 	}
 	ip, err := netip.ParseAddr(host)
 	if err != nil {
