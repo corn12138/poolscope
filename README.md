@@ -12,7 +12,9 @@ Input a token mint, compare its price across indexed pools, inspect liquidity co
 
 ## Preview and review materials
 
-Latest verified Preview: https://poolscope-7bxovgfsu-cornpeters-projects.vercel.app/ — **READY / preview**, source commit `8b51844`, React/Vite + Go Services. Vercel Authentication is currently required. This is not yet an anonymously accessible submission demo or a full-application Production release.
+Latest verified Preview: https://poolscope-dkhge1mba-cornpeters-projects.vercel.app/?lang=en — **READY / preview**, source commit `0c79817`, React/Vite + Go Services. Vercel Authentication is currently required. This is not yet an anonymously accessible submission demo or a full-application Production release.
+
+Switch between English and 中文 in the header without losing query results or imported files. The homepage offers real PYUSD and Wrapped SOL examples; the synthetic demo remains explicitly labelled. Copy the full mint address from a result, or expand it for manual selection.
 
 Read the [PYUSD case study](docs/PYUSD研究案例.md), [downloaded English research brief](docs/evidence/stage6-preview-pyusd-brief.md), and [three-minute demo script](docs/demo-script-en.md). The script is ready to record; it is not a published video.
 
@@ -22,9 +24,9 @@ python3 scripts/reproduce-brief.py docs/evidence/stage6-preview-pyusd.json
 
 This independent Python 3 standard-library calculation uses Decimal rather than the UI's BigInt implementation. It requires no credentials or network. Evidence files are frozen, unsigned observations, not current market prices.
 
-![Live research brief with CoinGecko attribution](docs/evidence/stage6-preview-brief.png)
-![Two real PYUSD observations compared by pool address](docs/evidence/stage6-preview-comparison.png)
-![390px mobile research brief](docs/evidence/stage6-mobile-brief.png)
+![English research workspace with real examples](docs/evidence/stage7-preview-home-en.png)
+![Live bilingual research brief](docs/evidence/stage7-preview-result-en.png)
+![390px English research brief](docs/evidence/stage7-preview-mobile-en.png)
 
 ## 本地启动
 
@@ -142,4 +144,4 @@ PoolScope was built as a separate hackathon project from 4 December 2026, outsid
 
 Official track: https://superteam.fun/earn/listing/long-tail-analytics-data-and-media-with-coingecko-data/
 
-Deadline: 2026-12-15 23:59 UTC. Submission needs a working demo, public repository, README, 2–4 screenshots, an accessible video up to 3 minutes, API and Solana usage descriptions, attribution and the required public post. No submission has been made. `docs/项目与验收.md` contains the scope and acceptance matrix; `docs/架构与下一阶段.md` records tradeoffs and remaining gates.
+Deadline: 2026-12-15 23:59 UTC (18:59 America/New_York; 07:59 on 16 December in Beijing). Internal target: 14 December at 07:00 America/New_York (20:00 Beijing), subject to completing release materials and final submission authorization. Submission needs a working demo, public repository, README, 2–4 screenshots, an accessible video up to 3 minutes, API and Solana usage descriptions, attribution and the required public post. No submission has been made. `docs/项目与验收.md` contains the scope and acceptance matrix; `docs/架构与下一阶段.md` records tradeoffs and remaining gates.

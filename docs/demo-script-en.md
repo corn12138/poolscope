@@ -4,13 +4,13 @@ Status: ready-to-record script; no public video has been recorded or uploaded. R
 
 ## 0:00–0:25 — The research question
 
-Screen: PoolScope query form. Paste the issuer-confirmed PYUSD mint from the case study.
+Screen: open the latest Preview with `?lang=en`. Show the two real research examples, then choose the PYUSD card. The exact issuer-confirmed mint is inserted automatically.
 
 > A token can have similar prices across many pools while still depending heavily on one pool. PoolScope helps Solana researchers separate those two questions, then share the evidence behind their conclusions. You start with an exact mint address, not a ticker that another token could copy.
 
 ## 0:25–1:05 — A useful observation
 
-Screen: submit the live query, show its timestamp and the research brief. Read the actual returned percentages; do not substitute the archived case's values if they changed.
+Screen: show the live query timestamp and research brief. Read the actual returned percentages; do not substitute the archived case's values if they changed.
 
 > This is CoinGecko's first page of indexed pools, not the entire market. The brief shows how much known sample liquidity would remain if we removed the largest pool's observation. It also tells us how many pools have usable data. Missing liquidity is not treated as zero.
 >
@@ -18,7 +18,7 @@ Screen: submit the live query, show its timestamp and the research brief. Read t
 
 ## 1:05–1:35 — Show the evidence boundary
 
-Screen: expand calculation methods, point to the pool source link, then show mint evidence.
+Screen: expand calculation methods, point to the pool source link, then show mint evidence and expand “Account details and authorities”.
 
 > Every claim has a pool address, source, timestamp and method. Independently, the server checks Solana's mainnet identity and the mint account at finalized commitment. PYUSD uses Token-2022. We explicitly distinguish mint base-structure verification from an audit of token extensions, pool reserves or price correctness. Unknown RPC results stay unknown.
 

@@ -1,0 +1,11 @@
+{
+  "deployment": {
+    "id": "dpl_DWcmPoUmPnbx1sziRj3bVMW6YWA2",
+    "url": "poolscope-dkhge1mba-cornpeters-projects.vercel.app",
+    "target": "preview",
+    "readyState": "READY"
+  },
+  "sourceCommit": "0c79817",
+  "protection": "Vercel Authentication",
+  "fullApplicationProduction": false
+}

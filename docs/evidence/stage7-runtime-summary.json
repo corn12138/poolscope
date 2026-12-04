@@ -1,0 +1,7 @@
+{
+  "scope": "Final stage 07 Preview, bounded 15-minute runtime-log query; not continuous monitoring",
+  "records": 3,
+  "levels": {
+    "info": 3
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+  "symbol": "PYUSD",
+  "name": "PayPal USD",
+  "pools": [
+    {
+      "address": "9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B",
+      "name": "PYUSD / USDC",
+      "dex": "orca",
+      "priceUsd": "0.9986932582",
+      "liquidityUsd": "17906996.5761",
+      "volume24hUsd": "18187668.0275296",
+      "deviationPct": "0.000000",
+      "sharePct": "52.1397"
+    },
+    {
+      "address": "9R9nmGDRdLLwWjc9raRjaRoZZNXiXQBEPGFRj6SfSkPQ",
+      "name": "PYUSD / PRIME",
+      "dex": "orca",
+      "priceUsd": "0.9978274883",
+      "liquidityUsd": "9626381.0535",
+      "volume24hUsd": "11153666.8879782",
+      "deviationPct": "-0.086690",
+      "sharePct": "28.0291"
+    },
+    {
+      "address": "8EFhHk1PcRsLdhqj38qL1pJ8cfrB2W2uoYUZMkdFJiCw",
+      "name": "LAN / PYUSD",
+      "dex": "orca",
+      "priceUsd": "1.00440558767677437386912596245",
+      "liquidityUsd": "4444830.6225",
+      "volume24hUsd": "0.02595484479",
+      "deviationPct": "0.571980",
+      "sharePct": "12.9420"
+    },
+    {
+      "address": "FXPopoKVLHeXonysHMEonZZJ4nsUdFqr4RpFuAvLUvFB",
+      "name": "USDe / PYUSD",
+      "dex": "orca",
+      "priceUsd": "1.0014807774992461412627561068004564120631838",
+      "liquidityUsd": "2148553.5463",
+      "volume24hUsd": "738867.508171245",
+      "deviationPct": "0.279117",
+      "sharePct": "6.2559"
+    },
+    {
+      "address": "B3ojKKgbKpY6FVwCU37JWP21HJdZ67m9AmBqXST5VUs9",
+      "name": "PYUSD / DAI",
+      "dex": "orca",
+      "priceUsd": "1.001747161",
+      "liquidityUsd": "112120.2933",
+      "volume24hUsd": "0.04684823099",
+      "deviationPct": "0.305790",
+      "sharePct": "0.3265"
+    },
+    {
+      "address": "9Vh6fqJjDkqSTZ8bDXseVxGb2yQEMkEhhtte2anQCHSf",
+      "name": "PYUSD / SOL",
+      "dex": "orca",
+      "priceUsd": "1.0012268171",
+      "liquidityUsd": "32296.5851",
+      "volume24hUsd": "22972.3774467524",
+      "deviationPct": "0.253687",
+      "sharePct": "0.0940"
+    },
+    {
+      "address": "E1m2emUUjz3AQEVKfwzohFqyxyJeXDG2ybimsuhNQnmx",
+      "name": "PYUSD / USDT",
+      "dex": "raydium-clmm",
+      "priceUsd": "1.0024581033",
+      "liquidityUsd": "28753.6706",
+      "volume24hUsd": "76676.7948074459",
+      "deviationPct": "0.376977",
+      "sharePct": "0.0837"
+    },
+    {
+      "address": "4wRT4yYS3k5yysMuABGvNp3Kg5R43c3dxLPv8fvEn29N",
+      "name": "PYUSD / Fartcoin",
+      "dex": "raydium-clmm",
+      "priceUsd": "0.9995687616",
+      "liquidityUsd": "9892.4427",
+      "volume24hUsd": "898.6743948359",
+      "deviationPct": "0.087665",
+      "sharePct": "0.0288"
+    },
+    {
+      "address": "H6fxtvWLFYSJ66mPJqoz7cg6tk32Pcgc9vXrywu4LEWk",
+      "name": "PYUSD / USDC",
+      "dex": "raydium-clmm",
+      "priceUsd": "0.9986865057",
+      "liquidityUsd": "9746.6369",
+      "volume24hUsd": "25832.1909316524",
+      "deviationPct": "-0.000676",
+      "sharePct": "0.0284"
+    },
+    {
+      "address": "AJZFPpLZRXAFHDRUy6nPHnFom6RxhW3jJ797femR6mS8",
+      "name": "PYUSD / USDC",
+      "dex": "meteora",
+      "priceUsd": "1.0013947688",
+      "liquidityUsd": "7368.3016",
+      "volume24hUsd": "7542.4729551758",
+      "deviationPct": "0.270505",
+      "sharePct": "0.0215"
+    },
+    {
+      "address": "JDELdNKDVFQqAodu79QcgnYbZJA8H3HXKxLQ7MzxByZb",
+      "name": "KMNO / PYUSD",
+      "dex": "orca",
+      "priceUsd": "1.0014910997168478433531663343461559147605722",
+      "liquidityUsd": "5172.4968",
+      "volume24hUsd": "6.9818726987",
+      "deviationPct": "0.280150",
+      "sharePct": "0.0151"
+    },
+    {
+      "address": "EYMwW3Y7k37G9e3Hfks7KCFv8r5Sict7fBCYLz3vvusQ",
+      "name": "PYUSD / JitoSOL",
+      "dex": "orca",
+      "priceUsd": "0.9984881896",
+      "liquidityUsd": "3935.7476",
+      "volume24hUsd": "1.1744480331",
+      "deviationPct": "-0.020534",
+      "sharePct": "0.0115"
+    },
+    {
+      "address": "ECod6BDYQ5YmjXGPTr3uRXWRtvdPhC9kctwJavywbEMP",
+      "name": "PYUSD / SPX",
+      "dex": "raydium-clmm",
+      "priceUsd": "1.00099505",
+      "liquidityUsd": "3548.5564",
+      "volume24hUsd": "200.6577508298",
+      "deviationPct": "0.230480",
+      "sharePct": "0.0103"
+    },
+    {
+      "address": "6Wfzz7Xczn4pciH4LnvF79r34htiWpTXNPCFz4jWZpi3",
+      "name": "PYUSD / SOL",
+      "dex": "orca",
+      "priceUsd": "0.9986357508",
+      "liquidityUsd": "1252.4232",
+      "volume24hUsd": "115.4117665841",
+      "deviationPct": "-0.005758",
+      "sharePct": "0.0036"
+    },
+    {
+      "address": "93LFgDE4gPfrUfuhnEYkhX7Fc5vcus7SKeMyj2TsSU4n",
+      "name": "PYUSD / Y1",
+      "dex": "raydium-clmm",
+      "priceUsd": "0.9995059219",
+      "liquidityUsd": "1250.4001",
+      "volume24hUsd": "331.4510706542",
+      "deviationPct": "0.081373",
+      "sharePct": "0.0036"
+    },
+    {
+      "address": "6dxiAg9cfJvvY8NWhzZwaqHJDyjj5TFsCN9AZgawkzzi",
+      "name": "PYUSD / fPHX",
+      "dex": "raydium",
+      "priceUsd": "0.9974236064",
+      "liquidityUsd": "910.1733",
+      "volume24hUsd": "64.3946399544",
+      "deviationPct": "-0.127131",
+      "sharePct": "0.0027"
+    },
+    {
+      "address": "39GrsozbzM9Sg1U7EDnEtQ69fsVF3pmVtmV2DGDAQQJ5",
+      "name": "PYUSD / USDT",
+      "dex": "orca",
+      "priceUsd": "1.0046828783",
+      "liquidityUsd": "649.9459",
+      "volume24hUsd": "493.4664166991",
+      "deviationPct": "0.599746",
+      "sharePct": "0.0019"
+    },
+    {
+      "address": "DKxWaBAJw6rD2NZjYSzG3f4S5wBRm1rbPPNDxPiP2R8P",
+      "name": "PYUSD / PbP",
+      "dex": "raydium",
+      "priceUsd": "0.9988140349",
+      "liquidityUsd": "556.288",
+      "volume24hUsd": "79.6761351748",
+      "deviationPct": "0.012093",
+      "sharePct": "0.0016"
+    },
+    {
+      "address": "HCQfBPfMhczUcaVjWcawmfpsiGaLbqcqp797y88BuK3b",
+      "name": "PYUSD / XSGD",
+      "dex": "orca",
+      "priceUsd": "0.9996314934",
+      "liquidityUsd": "48.6802",
+      "volume24hUsd": "88.4517797702",
+      "deviationPct": "0.093946",
+      "sharePct": "0.0001"
+    },
+    {
+      "address": "GVJfHJsvrsWZmVj2JVQ3KyY1n7azyi8Z2FdBPxucUe58",
+      "name": "PYUSD / USDC",
+      "dex": "manifest",
+      "priceUsd": "0.9996546143",
+      "liquidityUsd": null,
+      "volume24hUsd": "11083491.084303",
+      "deviationPct": "0.096261",
+      "sharePct": null
+    }
+  ],
+  "source": "CoinGecko API",
+  "sourceUrl": "https://www.coingecko.com/en/api",
+  "fetchedAt": "2026-12-04T11:10:01.86303626Z",
+  "cacheState": "live",
+  "referencePool": "9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B",
+  "referencePrice": "0.9986932582",
+  "totalLiquidity": "34344264.440100",
+  "topSharePct": "52.1397",
+  "maxDeviationPct": "0.599746",
+  "warnings": [
+    "部分池子的流动性缺失，集中度仅基于已知值。"
+  ],
+  "sampleLimit": 20,
+  "mintEvidence": {
+    "status": "verified",
+    "reason": "已核对 Token-2022 基础 mint 结构，扩展转账规则未审计。",
+    "network": "solana-mainnet",
+    "genesisHash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+    "commitment": "finalized",
+    "slot": 477351963,
+    "checkedAt": "2026-12-04T11:10:01.56848401Z",
+    "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+    "program": "Token-2022",
+    "decimals": 6,
+    "supplyRaw": "711798518380922",
+    "mintAuthority": "DRXA1H9SjZPyPCEeuAWpfwk8GqVW6dZsKFAtdfpFwApX",
+    "freezeAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+    "extensions": [
+      "mintCloseAuthority",
+      "permanentDelegate",
+      "transferFeeConfig",
+      "confidentialTransferMint",
+      "confidentialTransferFeeConfig",
+      "transferHook",
+      "metadataPointer",
+      "tokenMetadata"
+    ]
+  },
+  "schemaVersion": 1,
+  "network": "solana-mainnet",
+  "scope": "First page; up to 20 provider-indexed Solana pools. Price deviation is not executable profit.",
+  "exportedAt": "2026-12-04T11:10:03.159Z"
+}
