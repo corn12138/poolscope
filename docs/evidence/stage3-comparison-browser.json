@@ -1,0 +1,10 @@
+{
+  "requestsBefore": 0,
+  "counts": "共有池 20仅 B 出现 0仅 A 出现 0",
+  "rows": 20,
+  "snapshots": [
+    "SOL So111…11112CoinGecko API · 20 个样本池原始查询时间 2026-12-04T05:42:05.891Z旧版导出未声明网络；按 PoolScope Solana 格式解读，未独立核验。",
+    "SOL So111…11112CoinGecko API · 20 个样本池原始查询时间 2026-12-04T05:43:09.428Z"
+  ],
+  "requests": 0
+}

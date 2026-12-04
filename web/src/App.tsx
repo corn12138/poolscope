@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { EXAMPLE_MINT, validMint } from "./model";
 import { useReport } from "./useReport";
 import { ReportView } from "./ReportView";
+import { SnapshotCompare } from "./compare/SnapshotCompare";
 
 export default function App() {
   const [mint, setMint] = useState("");
@@ -119,6 +120,9 @@ export default function App() {
                   >
                     查看模拟样本
                   </button>
+                  <a className="text-button" href="#snapshot-compare">
+                    对比已导出快照 ↓
+                  </a>
                 </div>
               </div>
             </form>
@@ -160,6 +164,7 @@ export default function App() {
           {state.status === "success" && (
             <ReportView report={state.report} onRefresh={retry} />
           )}
+          <SnapshotCompare />
           <footer className="page-footer">
             <span>POOLSCOPE / Research with evidence.</span>
             <span>只读快照 · 不连接钱包 · 手动刷新</span>

@@ -6,7 +6,7 @@ Input a token mint, compare its price across indexed pools, inspect liquidity co
 
 ## 当前状态
 
-池子比较与独立 mint 账户证据链路已经实现，使用 GeckoTerminal 公共接口读取真实 Solana 行情。CoinGecko Demo / Pro 服务端适配已实现，正式赛事 Analyst key 尚未配置，不能把公共接口验证当作 Pro 实测。Superteam Talent 资料已创建，API 申请待最终邮件订阅确认，作品尚未提交。
+池子比较、独立 mint 账户证据和本地快照对比已实现。赛事 API 申请已成功，官方 Analyst key 已配置在本地，CoinGecko Pro 已通过服务端、浏览器和真实导出验证。无凭据的干净 checkout 仍默认使用 GeckoTerminal 公共数据。Superteam Talent 资料已创建，作品尚未提交。
 
 本项目独立于 Dayxx 学习目录，所有新增代码位于 `hackathons/long-tail-2026/poolscope`。目标是有 2–3 年经验的 Web3 工程师能够解释、维护和部署的作品；当前不是已经通过生产上线验收的服务。
 
@@ -23,11 +23,19 @@ bash scripts/start.sh
 
 端口冲突时可用 `LISTEN_ADDR=127.0.0.1:18088 bash scripts/start.sh`；对应打开 18088。开发热更新：终端一在 `server` 下运行 `go run -buildvcs=false ./cmd/api`，终端二在 `web` 下运行 `npm run dev`，访问 http://127.0.0.1:15187 。
 
+## 对比两次查询
+
+1. 查询一个 mint，点击“导出快照”保存 A。
+2. 等待至少 30 秒后手动重新查询；确认查询时间改变，再导出 B。上游索引值仍可能相同，这不是错误。
+3. 点击“对比已导出快照”，展开“快照对比”，分别选择 A 和 B。文件只在当前页面读取，不上传也不持久化。
+
+要求同一 mint、同一数据来源和相同样本范围，且 B 查询时间晚于 A。当前支持每份最多 20 池、1 MiB 的 JSON。差值使用 BigInt 十进制运算，最终百分比舍入到 4 位小数；缺失保持未知，零基线不计算。仅在一份样本出现不证明池子创建/关闭，流动性差值不等于净流入。导入文件没有签名，页面明确标为未校验真实性；导入文件的 RPC“已验证”字段不会变成可信徽标。
+
 ## How CoinGecko API is used
 
 The provider queries `/onchain/networks/solana/tokens/{mint}/pools?include=base_token,quote_token,dex&page=1` using a server-side header. `DATA_PROVIDER=demo` uses the Demo host; `pro` uses the Pro host. No provider key is sent to the browser. The local default `public` explicitly uses GeckoTerminal's API v2 equivalent and is attributed as GeckoTerminal; it is never silently substituted after a CoinGecko failure.
 
-For the hackathon key, create a Superteam Earn profile and complete https://tally.so/r/4arjxO . This is an API access application, not the final project submission. The official rules require CoinGecko data to be core to the product; complete and verify the Pro integration before submitting.
+For the hackathon key, create a Superteam Earn profile and complete https://tally.so/r/4arjxO . This is an API access application, not the final project submission. The local Pro integration has been verified with the issued Analyst key. Complimentary access ends on 2026-12-31; configure and verify deployment secrets separately before submitting.
 
 复制 `.env.example` 为 `.env`，仅在本地编辑：
 
@@ -63,13 +71,13 @@ The default public Solana RPC is best-effort: the current local Go runtime recei
 bash scripts/check.sh
 ```
 
-Includes Go vet/race tests, TypeScript checking, frontend lifecycle/contract tests, production build, formatting and npm audit. It does not assert that a live credential, remote CI or production deployment passed. See `docs/验收记录.md` for current evidence.
+Includes Go vet/race tests, TypeScript checking, frontend lifecycle/contract tests, production build, formatting and npm audit. It does not assert that a live credential, remote CI or production deployment passed. See `docs/阶段03-快照对比.md` for current evidence; stage 01/02 records retain their historical scope.
 
 ## Deployment
 
 ```bash
 docker build -t poolscope:local .
-docker run --rm -p 18087:8080 --env-file .env \
+docker run --rm --name poolscope-local --read-only -p 127.0.0.1:18087:8080 --env-file .env \
   -e LISTEN_ADDR=0.0.0.0:8080 -e WEB_DIR=/app/web/dist poolscope:local
 ```
 

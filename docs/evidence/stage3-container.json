@@ -1,0 +1,12 @@
+{
+  "health": "ok",
+  "uid": "10001",
+  "readonly": true,
+  "source": "CoinGecko API",
+  "pools": 20,
+  "rpcStatus": "unknown",
+  "image": "sha256:6cc5ddd3a40da06dc5703fea7cd81a7561fde9b65ea02b31fef76d160b0e9053",
+  "currentWebAssets": true,
+  "hostPort": 18090,
+  "startup": "Desktop-created container, started via Engine raw socket"
+}

@@ -7,6 +7,8 @@ import { MintEvidencePanel } from "./MintEvidencePanel";
 function exportReport(report: Report) {
   const content = {
     ...report,
+    schemaVersion: 1,
+    network: "solana-mainnet",
     scope:
       "First page; up to 20 provider-indexed Solana pools. Price deviation is not executable profit.",
     exportedAt: new Date().toISOString(),
