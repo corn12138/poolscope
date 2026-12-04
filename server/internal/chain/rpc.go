@@ -20,7 +20,15 @@ const Token2022Program = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
 type Client struct {
 	endpoint string
 	http     *http.Client
+	gate     RequestGate
 }
+
+type RequestGate interface {
+	AllowRPC(context.Context) (bool, error)
+}
+
+// SetRequestGate is configured once at startup, before any concurrent Check.
+func (c *Client) SetRequestGate(gate RequestGate) { c.gate = gate }
 
 func New(endpoint string) (*Client, error) {
 	u, err := url.Parse(endpoint)
@@ -66,6 +74,15 @@ func (c *Client) Check(ctx context.Context, mint string) (e domain.MintEvidence)
 }
 
 func (c *Client) call(ctx context.Context, method string, params []any, out any) error {
+	if c.gate != nil {
+		allowed, err := c.gate.AllowRPC(ctx)
+		if err != nil {
+			return errors.New("RPC 配额服务暂时不可用，账户核验结果未知。")
+		}
+		if !allowed {
+			return errors.New("RPC 暂时限流，账户核验结果未知。")
+		}
+	}
 	body, _ := json.Marshal(map[string]any{"jsonrpc": "2.0", "id": method, "method": method, "params": params})
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.endpoint, bytes.NewReader(body))
 	if err != nil {

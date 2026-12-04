@@ -1,0 +1,12 @@
+.env
+.env.*
+.local
+bin
+docs
+node_modules
+web/node_modules
+web/dist
+coverage
+*.log
+.git
+.DS_Store

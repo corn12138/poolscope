@@ -4,17 +4,12 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"log/slog"
-	"net"
 	"net/http"
+	"poolscope/internal/domain"
 	"strings"
-	"sync"
 	"time"
 )
 
-type quota struct {
-	start time.Time
-	count int
-}
 type recorder struct {
 	http.ResponseWriter
 	status int
@@ -22,9 +17,11 @@ type recorder struct {
 
 func (w *recorder) WriteHeader(code int) { w.status = code; w.ResponseWriter.WriteHeader(code) }
 
-func middleware(next http.Handler) http.Handler {
-	var mu sync.Mutex
-	clients := map[string]quota{}
+func middleware(next http.Handler, options ...Options) http.Handler {
+	opts := Options{Limiter: newLocalLimiter()}
+	if len(options) > 0 {
+		opts = options[0]
+	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()
 		var id [12]byte
@@ -40,28 +37,18 @@ func middleware(next http.Handler) http.Handler {
 			slog.Info("request", "request_id", requestID, "method", r.Method, "status", out.status, "duration_ms", time.Since(start).Milliseconds())
 		}()
 		if strings.HasPrefix(r.URL.Path, "/api/") {
-			// Do not trust client-controlled X-Forwarded-For. Behind a proxy this
-			// deliberately shares a quota; production ingress must enforce its own limits.
-			host, _, _ := net.SplitHostPort(r.RemoteAddr)
-			mu.Lock()
-			for key, q := range clients {
-				if start.Sub(q.start) >= time.Minute {
-					delete(clients, key)
-				}
+			ip, err := clientIP(r, opts.TrustVercel)
+			if err != nil {
+				writeError(out, r, err)
+				return
 			}
-			q := clients[host]
-			if q.count == 0 {
-				q.start = start
+			allowed, err := opts.Limiter.Allow(r.Context(), ip)
+			if err != nil {
+				writeError(out, r, domain.NewError("SHARED_UNAVAILABLE", "共享限流暂时不可用，请稍后重试。", 503))
+				return
 			}
-			blocked := q.count >= 60 || (q.count == 0 && len(clients) >= 512)
-			if !blocked {
-				q.count++
-				clients[host] = q
-			}
-			mu.Unlock()
-			if blocked {
-				out.Header().Set("Retry-After", "60")
-				writeJSON(out, 429, map[string]any{"error": map[string]string{"code": "RATE_LIMIT", "message": "请求较多，请一分钟后重试。", "requestId": requestID}})
+			if !allowed {
+				writeError(out, r, domain.NewError("RATE_LIMIT", "请求较多，请一分钟后重试。", 429))
 				return
 			}
 		}

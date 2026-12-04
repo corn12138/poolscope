@@ -35,7 +35,17 @@ func main() {
 		slog.Error("RPC configuration invalid", "error", err)
 		os.Exit(1)
 	}
-	server := &http.Server{Addr: env("LISTEN_ADDR", "127.0.0.1:18087"), Handler: httpapi.New(service.New(service.WithMintEvidence(client, rpc)), env("WEB_DIR", "../web/dist")), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 15 * time.Second, IdleTimeout: 60 * time.Second, MaxHeaderBytes: 16 * 1024}
+	query, options, err := handlers(service.WithMintEvidence(client, rpc), rpc, mode)
+	if err != nil {
+		slog.Error("shared configuration invalid", "error", err)
+		os.Exit(1)
+	}
+	addr, err := listenAddr()
+	if err != nil {
+		slog.Error("listen configuration invalid", "error", err)
+		os.Exit(1)
+	}
+	server := &http.Server{Addr: addr, Handler: httpapi.New(query, env("WEB_DIR", "../web/dist"), options...), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 15 * time.Second, IdleTimeout: 60 * time.Second, MaxHeaderBytes: 16 * 1024}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	errorsC := make(chan error, 1)

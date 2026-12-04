@@ -8,3 +8,4 @@ bin/
 coverage/
 *.log
 .DS_Store
+.vercel/

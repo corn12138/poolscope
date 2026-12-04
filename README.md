@@ -12,7 +12,7 @@ Input a token mint, compare its price across indexed pools, inspect liquidity co
 
 ## 本地启动
 
-要求 Node.js 26、npm、Go 1.26。首次启动会安装前端依赖并构建页面。
+要求 Node.js 26、npm、Go 1.26。运行共享状态测试还需要 `redis-server` 和 `redis-cli`（macOS 可通过 `brew install redis` 安装）；测试自行启动独立 Unix socket 实例，不使用或修改现有 Redis。首次启动会安装前端依赖并构建页面。
 
 ```bash
 cd '/Users/huangyuming/Desktop/createProjects/web3-学习营/hackathons/long-tail-2026/poolscope'
@@ -60,9 +60,10 @@ The local service now uses an authorized Helius Free mainnet API key through `SO
 - Go: `domain → provider / chain → service → httpapi`; React: validated API contract → cancellable hook → presentation.
 - Prices remain decimal strings; comparison and ratios use `math/big.Rat`. Floating point is used only to format browser values/charts.
 - Request identity is never a token symbol. Missing values stay null. Empty coverage does not mean nonexistent token or failed transaction.
-- 30-second cache; up to 5-minute stale data only with explicit warnings and unchanged original timestamp. 128-entry cap, 8 in-flight loads, shared same-mint requests, 20 upstream calls/minute/process.
+- 30-second cache; up to 5-minute stale data only with explicit warnings and unchanged original timestamp. With Redis configured, all instances share atomic leases, at most 8 in-flight loads and a sliding 20-load/minute provider quota. Local keyless development retains a 128-entry in-memory cache and per-process quotas.
 - Market upstream 8-second timeout and 2 MiB response cap; independent RPC 5-second total budget and 1 MiB response cap; no automatic retry. UI 12-second timeout, abort on change/unmount, generation guard for late responses.
-- Per-peer 60 API requests/minute; untrusted forwarded headers are ignored. Behind a reverse proxy these requests share a quota. Before public launch configure ingress limits, TLS and a distributed quota if using multiple replicas.
+- Shared ingress limits: 60 API requests/minute per IPv4 or IPv6 /64, and 300/minute globally. Client identities use HMAC, expire after the window and are never logged. Only Vercel runtime trusts its overwritten forwarded IP header. Redis failures fail closed with HTTP 503; no fallback to per-process cloud quotas.
+- Each individual RPC call reserves a shared 8-call/second budget. Exhaustion or Redis failure preserves `unknown` chain evidence. Cache ownership expires after 10 seconds; old owners cannot overwrite successor snapshots. Failed loads have a 5-second cooldown and are not retried automatically.
 - Only the first 20 indexed pools are sampled. Total pool reserve is not a mint's own tradeable depth. Concentration and price deviations are snapshot observations, with fee/slippage/time/coverage limitations.
 
 ## Verification
@@ -71,7 +72,7 @@ The local service now uses an authorized Helius Free mainnet API key through `SO
 bash scripts/check.sh
 ```
 
-Includes Go vet/race tests, TypeScript checking, frontend lifecycle/contract tests, production build, formatting and npm audit. It does not assert that a live credential, remote CI or production deployment passed. See `docs/阶段04-RPC接入与验收.md` for current RPC evidence and `docs/阶段03-快照对比.md` for snapshot comparison. Earlier records retain their historical scope.
+Includes Go vet/race tests, real Redis cross-instance/lease/quota tests, TypeScript checking, frontend lifecycle/contract tests, production build, formatting and npm audit. It does not assert that a live credential, remote CI or production deployment passed. See `docs/阶段05-Preview缓存与限流.md` for shared-state and deployment evidence, `docs/阶段04-RPC接入与验收.md` for RPC evidence, and `docs/阶段03-快照对比.md` for snapshot comparison. Earlier records retain their historical scope.
 
 ## RPC deployment check
 
@@ -83,7 +84,25 @@ Reads the same local `.env` as `start.sh`, builds `bin/rpc-check`, then checks W
 
 Run inside an existing container with `docker exec poolscope-local ./rpc-check`; add `-mint ADDRESS -expect not_mint` to test a non-mint account. These are bounded read-only calls. A successful observation is not a continuous availability guarantee or a token safety audit.
 
-The [Helius Free plan](https://www.helius.dev/docs/billing/plans) currently offers 1M monthly credits and 10 RPC requests/second. The app limits uncached loads to 20/minute/process, with two RPC calls per load. Keep a single replica until shared quotas are configured; inspect provider usage rather than assuming request counts equal credits. Before public deployment use a separate server key, a secret store, and an IP allowlist once fixed egress is known. Local development has no fixed egress allowlist. For rotation, validate the new key with this check, restart/redeploy, verify the UI/export, then revoke the previous key. Keep `/healthz` as liveness; run external dependency checks separately.
+The [Helius Free plan](https://www.helius.dev/docs/billing/plans) currently offers 1M monthly credits and 10 RPC requests/second. Redis mode reserves an 8-call/second shared RPC quota; each report can make two RPC calls. All deployments using the same provider credentials must share the Redis namespace. Inspect provider usage rather than assuming request counts equal credits. Use a separate server key, a secret store, and an IP allowlist once fixed egress is known. Local development has no fixed egress allowlist. For rotation, validate the new key with this check, restart/redeploy, verify the UI/export, then revoke the previous key. Keep `/healthz` as liveness; run external dependency checks separately.
+
+## Vercel Preview
+
+`vercel.json` builds Vite and Go as two Services behind one origin. `/api/*` and `/healthz` route to Go; assets and SPA routes go to Vite. The server honors `PORT`. Vercel Services and the native Go runtime are currently Beta.
+
+Preview-only server configuration:
+
+- `DATA_PROVIDER=pro`, `COINGECKO_API_KEY`, `SOLANA_RPC_URL`.
+- `SHARED_NAMESPACE=poolscope-preview` and a random `IP_HASH_SECRET` of at least 32 bytes.
+- Native Upstash integration: `KV_REST_API_URL` and `KV_REST_API_TOKEN` (automatically injected as Secrets). Standalone Upstash may use the `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` pair instead.
+
+Keep every secret out of `VITE_*`. Vercel startup rejects missing shared-state configuration. Configure credentials through protected stdin or the dashboard; `.env`, `.local`, build artifacts and evidence are excluded by `.vercelignore`.
+
+```bash
+npx vercel@68.6.0 deploy --environment preview --scope cornpeters-projects --project poolscope --yes
+```
+
+A new project's first deployment is assigned to Production by Vercel; the explicit Preview command refuses that case. Complete an explicitly approved initialization first. Use `vercel curl <exact-preview-url>/healthz` for protected Preview tests; do not disable Deployment Protection. The shared Free Redis database has 500,000 commands/month and 250 MB storage, with eviction disabled so quota/lease keys cannot disappear under memory pressure. Free quota exhaustion produces unavailable responses, not paid upgrades or unbounded upstream traffic.
 
 ## Deployment
 
@@ -93,7 +112,7 @@ docker run --rm --name poolscope-local --read-only -p 127.0.0.1:18087:8080 --env
   -e LISTEN_ADDR=0.0.0.0:8080 -e WEB_DIR=/app/web/dist poolscope:local
 ```
 
-The runtime runs as a non-root user. `/healthz` is a process liveness endpoint, not a promise that the external provider is available. Logs contain request ID, method, HTTP status and duration, not keys or provider error bodies. Use a single replica until shared caching/quotas are introduced. Public deployment additionally needs TLS ingress, monitoring, budgets, restart/rollback validation and credential rotation. The stage 04 image passed non-root/read-only internal HTTP and real Helius checks. On this Mac, the Docker Desktop start proxy stalled; the test container was started through the existing Engine raw socket. Host port 18090 returned an empty response even though internal HTTP worked. The native preview on 18087 works. Host-port forwarding and cloud ingress remain separate unresolved environment/deployment gates; do not treat internal container success as proof of public reachability.
+The runtime runs as a non-root user. `/healthz` is process liveness, not external-provider readiness. Logs contain request ID, method, HTTP status, duration and cache decisions, not keys or provider error bodies. Multiple replicas require the same Redis namespace and quotas. Public production release additionally needs monitoring, capacity budgets, restart/rollback validation and credential rotation. The stage 04 image passed non-root/read-only internal HTTP and real Helius checks; local Docker host forwarding was not verified. Stage 05 targets native Vercel Services, independently of local Docker networking.
 
 ## Submission
 

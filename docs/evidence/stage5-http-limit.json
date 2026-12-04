@@ -1,0 +1,9 @@
+{
+  "statusCounts": {
+    "200": 57,
+    "429": 4
+  },
+  "limitedResponses": 4,
+  "allRequestIDs": true,
+  "forgedForwardedIPsDidNotBypassQuota": true
+}

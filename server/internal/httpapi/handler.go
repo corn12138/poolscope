@@ -1,14 +1,18 @@
 package httpapi
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"net/http"
 	"poolscope/internal/domain"
-	"poolscope/internal/service"
 )
 
-func New(s *service.Service, webDir string) http.Handler {
+type Querier interface {
+	Query(context.Context, string) (domain.Report, error)
+}
+
+func New(s Querier, webDir string, options ...Options) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) { writeJSON(w, 200, map[string]string{"status": "ok"}) })
 	mux.HandleFunc("GET /api/v1/tokens/{mint}/pools", func(w http.ResponseWriter, r *http.Request) {
@@ -29,7 +33,7 @@ func New(s *service.Service, webDir string) http.Handler {
 		writeError(w, r, domain.NewError("NOT_FOUND", "接口不存在。", 404))
 	})
 	mux.Handle("GET /", http.FileServer(http.Dir(webDir)))
-	return middleware(mux)
+	return middleware(mux, options...)
 }
 
 func writeJSON(w http.ResponseWriter, status int, value any) {

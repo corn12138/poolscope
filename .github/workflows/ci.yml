@@ -17,5 +17,6 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm --prefix web ci
+      - run: sudo apt-get update && sudo apt-get install -y redis-server redis-tools
       - run: bash scripts/check.sh
       - run: docker build -t poolscope:ci .
