@@ -1,0 +1,164 @@
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.language-switch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #141d18;
+}
+.language-switch button {
+  border: 0;
+  border-radius: 4px;
+  color: var(--muted);
+  background: transparent;
+  padding: 7px 9px;
+  font-size: 11px;
+}
+.language-switch button[aria-pressed="true"] {
+  background: #2d3e2a;
+  color: var(--accent);
+}
+.guided-start {
+  padding: 30px;
+  text-align: left;
+  background: radial-gradient(ellipse at top left, #1d2b20, transparent 80%);
+}
+.guided-start h2 {
+  margin: 12px 0 6px;
+}
+.example-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.example-cards button {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 13px;
+  padding: 22px;
+  border: 1px solid #3c503e;
+  border-radius: 8px;
+  background: #1b261e;
+  color: #d4e0d7;
+  min-width: 0;
+}
+.example-cards button strong {
+  font-size: 15px;
+  line-height: 1.6;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.example-cards button > span:not(.eyebrow) {
+  font-size: 12px;
+  color: #a2b5a7;
+  line-height: 1.8;
+}
+.example-cards button small {
+  margin-top: auto;
+  font-size: 10px;
+  color: var(--muted);
+}
+.example-cards button:hover {
+  border-color: var(--accent);
+  background: #213021;
+}
+.address-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-top: 8px;
+  max-width: 600px;
+}
+.address-actions > details {
+  font-size: 10px;
+  color: #a6bda8;
+}
+.address-actions summary {
+  cursor: pointer;
+}
+.full-address {
+  display: block;
+  padding: 12px 0 5px;
+  overflow-wrap: anywhere;
+  user-select: all;
+  max-width: 100%;
+}
+.address-actions details[open] {
+  flex-basis: 100%;
+}
+.address-actions .copy-feedback {
+  flex-basis: 100%;
+  color: #f0c992;
+  font-size: 11px;
+}
+.chain-details > summary {
+  cursor: pointer;
+  margin: 16px 22px;
+  font-size: 12px;
+  color: #bed0b4;
+}
+.chain-details[open] > summary {
+  margin-bottom: 0;
+}
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+html[lang="en"] .intro h1 {
+  max-width: 760px;
+  line-height: 1.25;
+}
+html[lang="en"] .brief-grid h4 {
+  line-height: 1.7;
+}
+@media (max-width: 700px) {
+  .example-cards {
+    grid-template-columns: 1fr;
+  }
+  .guided-start {
+    padding: 22px 18px !important;
+  }
+  .topbar-actions {
+    gap: 8px;
+  }
+  .topbar .pill {
+    display: none;
+  }
+  .topbar > div:first-child {
+    font-size: 10px;
+  }
+  .topbar .slash {
+    margin: 0 7px;
+  }
+  .asset-header {
+    gap: 14px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .asset-title {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .asset-title > div {
+    min-width: 0;
+  }
+  .address-actions {
+    column-gap: 8px;
+    row-gap: 6px;
+  }
+  .address-actions .network-label {
+    margin: 0;
+    padding-left: 8px;
+  }
+  .chain-details > summary {
+    margin-left: 17px;
+  }
+}

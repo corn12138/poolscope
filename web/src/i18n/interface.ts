@@ -1,0 +1,98 @@
+export const interfaceMessages: Record<string, string> = {
+  "请输入有效的 Solana mint 地址，不是代币名称或交易签名。":
+    "Enter a valid Solana mint address, not a token name or transaction signature.",
+  "PoolScope 首页": "PoolScope home",
+  流动性观察台: "Liquidity research",
+  把链上数据: "Turn on-chain data",
+  "变成可核对的洞察。": "into findings you can verify.",
+  研究工作台: "Research workspace",
+  池子分析: "Pool analysis",
+  只读分析: "Read-only",
+  "同一个代币，": "One token.",
+  "看清不同的报价。": "See beyond the headline price.",
+  "核对池间价格、流动性分布与数据来源。让每个数字，都有可解释的依据。":
+    "Explore price agreement, liquidity concentration and the evidence behind every finding.",
+  代币查询: "Token query",
+  "Solana 代币地址": "Solana token address",
+  "粘贴 Solana mint 地址": "Paste a Solana mint address",
+  "查询中…": "Querying…",
+  分析代币: "Analyze token",
+  "以地址识别资产，避免同名代币混淆":
+    "Identify assets by address, not by a shared ticker",
+  "查询 Wrapped SOL ↗": "Query Wrapped SOL ↗",
+  查看模拟样本: "Synthetic demo",
+  "对比已导出快照 ↓": "Compare saved snapshots ↓",
+  从一个地址开始研究: "Start with a research question",
+  "查询后会展示池子比较、流动性集中度和数据质量提示。":
+    "Is liquidity concentrated in one pool? Do the observed prices agree? Choose a real example above to investigate.",
+  "01 / 核对目标代币": "01 / Identify the exact mint",
+  "02 / 比较池间报价": "02 / Compare pool observations",
+  "03 / 追溯数据来源": "03 / Trace the evidence",
+  正在获取池子数据: "Retrieving pool observations",
+  "正在核对目标代币与池子关系，请稍候。可以提交另一个地址。":
+    "Checking the target token and pool relationships. You can submit another address while waiting.",
+  这次查询未完成: "This query did not complete",
+  "请求编号：": "Request ID:",
+  重新查询: "Try again",
+  "只读快照 · 不连接钱包 · 手动刷新":
+    "Read-only snapshots · No wallet connection · Manual refresh",
+  "模拟样本 · 非真实行情": "Synthetic sample · Not market data",
+  "旧数据 · 请刷新": "Old snapshot · Refresh needed",
+  缓存快照: "Cached snapshot",
+  本次查询快照: "New query snapshot",
+  分析结果: "Analysis result",
+  仅用于体验和交互测试: "For exploring the workflow only",
+  "↻ 重新查询": "↻ Refresh",
+  "↓ 导出快照": "↓ Export JSON",
+  暂无已收录池子: "No indexed pools returned",
+  "数据源没有返回该地址的池子。这不代表代币不存在，也不代表交易失败。":
+    "The provider returned no pools for this address. This does not prove the token is absent or a transaction failed.",
+  基准池价格: "Reference pool price",
+  已知流动性最高的有效池: "Highest known liquidity with a usable price",
+  样本池总流动性: "Known sample liquidity",
+  最大价格偏差: "Largest price deviation",
+  相对基准的最大绝对偏差: "Largest absolute deviation from the reference",
+  最大池流动性占比: "Largest pool share",
+  已知流动性样本内的集中度: "Concentration within known sample liquidity",
+  流动性分布: "Liquidity distribution",
+  "TOP 5 / 样本占比": "TOP 5 / SAMPLE SHARE",
+  如何解读这份结果: "How to read this result",
+  "价格偏差 ≠ 可兑现收益": "Price differences are not executable profit",
+  "没有扣除手续费、滑点和路由成本，也不是同时刻的可执行报价。":
+    "Fees, slippage and routing costs are not included. These are not simultaneous executable quotes.",
+  "流动性集中，代表依赖集中": "Concentration means dependence",
+  "占比仅覆盖返回的池子；池子总储备不等于目标代币的可成交深度。":
+    "Shares cover only returned pools. Total pool reserves are not the target token's tradeable depth.",
+  "先核对，再下结论": "Verify before concluding",
+  "上游报告值未经独立链上储备验证。异常数值是核查线索，不是安全评级。":
+    "Reported values are not independently verified pool reserves. An unusual value is a research lead, not a safety rating.",
+  "Synthetic data / 合成样本": "Synthetic sample data",
+  "Solana 主网 · 第一页，最多": "Solana mainnet · First page, up to",
+  个池: "pools",
+  "取回时间不是逐笔成交时间；数据源可能有索引延迟。":
+    "Retrieval time is not trade time; provider indexing can lag.",
+  "报价接近，流动性也分散吗？": "Similar prices. Distributed liquidity?",
+  "用真实稳定币样本，查看最大池依赖与数据覆盖。":
+    "Explore a real stablecoin sample, largest-pool dependence and missing data.",
+  "查询真实数据 · 结果会随市场变化":
+    "Live query · Observations change over time",
+  "同一个代币，池间报价一致吗？": "One token. Do its pool prices agree?",
+  "比较跨池价格，并追溯每条观察的来源。":
+    "Compare pool prices and trace each observation to its source.",
+  "查询真实数据 · 不连接钱包": "Live query · No wallet connection",
+  "查询 PYUSD ↗": "Query PYUSD ↗",
+  "复制完整 mint 地址": "Copy full mint address",
+  已复制: "Copied",
+  复制地址: "Copy address",
+  完整地址: "Full address",
+  地址已复制到剪贴板: "Address copied to clipboard",
+  "复制失败，请展开完整地址手动复制。":
+    "Copy failed. Expand the full address to copy it manually.",
+  "看清流动性，": "Understand the liquidity.",
+  "让结论有据可查。": "Trace the evidence.",
+  "流动性是否集中在一个池？各池报价是否一致？从真实数据中找出可核对的答案。":
+    "Is liquidity concentrated in one pool? Do observed prices agree? Find answers you can verify from real data.",
+  展开链上账户详情: "Account details and authorities",
+  后续步骤: "Next steps",
+  "先读结论，再核查证据。": "Read the findings, then check the evidence.",
+};

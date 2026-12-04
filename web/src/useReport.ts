@@ -10,7 +10,12 @@ type State =
 
 export function useReport() {
   const [state, setState] = useState<State>({ status: "idle" });
-  const current = useRef<{ id: number; controller?: AbortController }>({
+  const current = useRef<{
+    id: number;
+    controller?: AbortController;
+    pending?: boolean;
+    key?: string;
+  }>({
     id: 0,
   });
   const last = useRef<Query | null>(null);
@@ -23,10 +28,16 @@ export function useReport() {
   );
 
   const run = useCallback(async (query: Query) => {
+    const key = query.mode === "demo" ? "demo" : query.mint;
+    // Repeated clicks on one in-flight query should not restart the deadline
+    // or consume another quota slot. A different mint still replaces it.
+    if (current.current.pending && current.current.key === key) return;
     current.current.controller?.abort();
     const id = ++current.current.id;
     const controller = new AbortController();
     current.current.controller = controller;
+    current.current.key = key;
+    current.current.pending = true;
     last.current = query;
     setState({ status: "loading", query });
     let timedOut = false;
@@ -56,6 +67,7 @@ export function useReport() {
       });
     } finally {
       window.clearTimeout(timer);
+      if (id === current.current.id) current.current.pending = false;
     }
   }, []);
   const retry = useCallback(() => {

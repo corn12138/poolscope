@@ -1,6 +1,8 @@
+import { useI18n } from "./i18n/I18n";
 import { useEffect, useState } from "react";
 import type { Report } from "./model";
-import { money, percent, shortAddress } from "./format";
+import { money, percent } from "./format";
+import { AddressActions } from "./AddressActions";
 import { PoolTable } from "./PoolTable";
 import { MintEvidencePanel } from "./MintEvidencePanel";
 import { ResearchBrief } from "./research/ResearchBrief";
@@ -30,6 +32,8 @@ export function ReportView({
   report: Report;
   onRefresh: () => void;
 }) {
+  const { t, locale } = useI18n();
+
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 10_000);
@@ -50,19 +54,21 @@ export function ReportView({
         ? "缓存快照"
         : "本次查询快照";
   return (
-    <section className="report" aria-label="分析结果">
+    <section className="report" aria-label={t("分析结果")}>
       <div className={`data-status ${demo || stale ? "caution" : ""}`}>
         <div>
           <span className="dot" />
-          <strong>{status}</strong>
+          <strong>{t(status)}</strong>
           <span>
             {demo
-              ? "仅用于体验和交互测试"
-              : `取回于 ${new Date(report.fetchedAt).toLocaleTimeString("zh-CN", { hour12: false })} · ${age < 60 ? `${age} 秒前` : `${Math.floor(age / 60)} 分钟前`}`}
+              ? t("仅用于体验和交互测试")
+              : locale === "en"
+                ? `Retrieved ${new Date(report.fetchedAt).toLocaleTimeString("en-GB", { hour12: false })} · ${age < 60 ? `${age}s ago` : `${Math.floor(age / 60)}m ago`}`
+                : `取回于 ${new Date(report.fetchedAt).toLocaleTimeString("zh-CN", { hour12: false })} · ${age < 60 ? `${age} 秒前` : `${Math.floor(age / 60)} 分钟前`}`}
           </span>
         </div>
         <button className="text-button" onClick={onRefresh}>
-          ↻ 重新查询
+          {t("↻ 重新查询")}
         </button>
       </div>
       <div className="asset-header">
@@ -70,54 +76,59 @@ export function ReportView({
           <span className="token-icon">≋</span>
           <div>
             <h2>
-              {report.symbol} <span>{report.name}</span>
+              {report.symbol} <span>{t(report.name)}</span>
             </h2>
-            <code title={report.mint}>{shortAddress(report.mint)}</code>
-            <span className="network-label"> Solana</span>
+            <AddressActions address={report.mint} />
           </div>
         </div>
         <button className="secondary" onClick={() => exportReport(report)}>
-          ↓ 导出快照
+          {t("↓ 导出快照")}
         </button>
       </div>
       <ResearchBrief report={report} stale={stale} />
       <MintEvidencePanel evidence={report.mintEvidence} demo={demo} />
       {report.pools.length === 0 ? (
         <div className="empty-start">
-          <h2>暂无已收录池子</h2>
+          <h2>{t("暂无已收录池子")}</h2>
           <p>
-            数据源没有返回该地址的池子。这不代表代币不存在，也不代表交易失败。
+            {t(
+              "数据源没有返回该地址的池子。这不代表代币不存在，也不代表交易失败。",
+            )}
           </p>
         </div>
       ) : (
         <>
           <div className="metrics">
             <Metric
-              label="基准池价格"
+              label={t("基准池价格")}
               value={money(report.referencePrice)}
-              detail="已知流动性最高的有效池"
+              detail={t("已知流动性最高的有效池")}
             />
             <Metric
-              label="样本池总流动性"
+              label={t("样本池总流动性")}
               value={money(report.totalLiquidity, true)}
-              detail={`${report.pools.length} 个池 · 仅当前页样本`}
+              detail={
+                locale === "en"
+                  ? `${report.pools.length} pools · first-page sample only`
+                  : `${report.pools.length} 个池 · 仅当前页样本`
+              }
             />
             <Metric
-              label="最大价格偏差"
+              label={t("最大价格偏差")}
               value={percent(report.maxDeviationPct)}
-              detail="相对基准的最大绝对偏差"
+              detail={t("相对基准的最大绝对偏差")}
             />
             <Metric
-              label="最大池流动性占比"
+              label={t("最大池流动性占比")}
               value={percent(report.topSharePct)}
-              detail="已知流动性样本内的集中度"
+              detail={t("已知流动性样本内的集中度")}
             />
           </div>
           <div className="analysis-grid">
             <div className="panel distribution">
               <div className="panel-heading">
-                <h3>流动性分布</h3>
-                <span>TOP 5 / 样本占比</span>
+                <h3>{t("流动性分布")}</h3>
+                <span>{t("TOP 5 / 样本占比")}</span>
               </div>
               <div className="bars">
                 {report.pools.slice(0, 5).map((pool, index) => (
@@ -143,28 +154,34 @@ export function ReportView({
             </div>
             <div className="panel insight">
               <div className="panel-heading">
-                <h3>如何解读这份结果</h3>
+                <h3>{t("如何解读这份结果")}</h3>
                 <span>READ THE SIGNAL</span>
               </div>
               <div className="insight-item">
                 <span>01</span>
                 <p>
-                  <strong>价格偏差 ≠ 可兑现收益</strong>
-                  没有扣除手续费、滑点和路由成本，也不是同时刻的可执行报价。
+                  <strong>{t("价格偏差 ≠ 可兑现收益")}</strong>{" "}
+                  {t(
+                    "没有扣除手续费、滑点和路由成本，也不是同时刻的可执行报价。",
+                  )}
                 </p>
               </div>
               <div className="insight-item">
                 <span>02</span>
                 <p>
-                  <strong>流动性集中，代表依赖集中</strong>
-                  占比仅覆盖返回的池子；池子总储备不等于目标代币的可成交深度。
+                  <strong>{t("流动性集中，代表依赖集中")}</strong>{" "}
+                  {t(
+                    "占比仅覆盖返回的池子；池子总储备不等于目标代币的可成交深度。",
+                  )}
                 </p>
               </div>
               <div className="insight-item">
                 <span>03</span>
                 <p>
-                  <strong>先核对，再下结论</strong>
-                  上游报告值未经独立链上储备验证。异常数值是核查线索，不是安全评级。
+                  <strong>{t("先核对，再下结论")}</strong>{" "}
+                  {t(
+                    "上游报告值未经独立链上储备验证。异常数值是核查线索，不是安全评级。",
+                  )}
                 </p>
               </div>
             </div>
@@ -179,7 +196,7 @@ export function ReportView({
       {report.warnings.length > 0 && (
         <div className="warnings" role="status">
           {report.warnings.map((w) => (
-            <p key={w}>△ {w}</p>
+            <p key={t(w)}>△ {t(w)}</p>
           ))}
         </div>
       )}
@@ -188,7 +205,7 @@ export function ReportView({
           <span className="eyebrow">DATA PROVENANCE</span>
           <p>
             {demo ? (
-              "Synthetic data / 合成样本"
+              t("Synthetic data / 合成样本")
             ) : (
               <a
                 href={attribution.url ?? undefined}
@@ -201,9 +218,8 @@ export function ReportView({
           </p>
         </div>
         <p>
-          Solana 主网 · 第一页，最多 {report.sampleLimit} 个池
-          <br />
-          取回时间不是逐笔成交时间；数据源可能有索引延迟。
+          {t("Solana 主网 · 第一页，最多")} {report.sampleLimit} {t("个池")}{" "}
+          <br /> {t("取回时间不是逐笔成交时间；数据源可能有索引延迟。")}
         </p>
       </div>
     </section>
