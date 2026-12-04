@@ -1,0 +1,223 @@
+import { useEffect, useState } from "react";
+import type { Report } from "./model";
+import { money, percent, shortAddress } from "./format";
+import { PoolTable } from "./PoolTable";
+import { MintEvidencePanel } from "./MintEvidencePanel";
+
+function exportReport(report: Report) {
+  const content = {
+    ...report,
+    scope:
+      "First page; up to 20 provider-indexed Solana pools. Price deviation is not executable profit.",
+    exportedAt: new Date().toISOString(),
+  };
+  const url = URL.createObjectURL(
+    new Blob([JSON.stringify(content, null, 2)], { type: "application/json" }),
+  );
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = `poolscope-${report.mint}-${report.cacheState}.json`;
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export function ReportView({
+  report,
+  onRefresh,
+}: {
+  report: Report;
+  onRefresh: () => void;
+}) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 10_000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const demo = report.cacheState === "demo";
+  const age = Math.max(
+    0,
+    Math.floor((now - Date.parse(report.fetchedAt)) / 1000),
+  );
+  const stale = !demo && (report.cacheState === "stale" || age > 300);
+  const status = demo
+    ? "模拟样本 · 非真实行情"
+    : stale
+      ? "旧数据 · 请刷新"
+      : report.cacheState === "fresh"
+        ? "缓存快照"
+        : "本次查询快照";
+  return (
+    <section className="report" aria-label="分析结果">
+      <div className={`data-status ${demo || stale ? "caution" : ""}`}>
+        <div>
+          <span className="dot" />
+          <strong>{status}</strong>
+          <span>
+            {demo
+              ? "仅用于体验和交互测试"
+              : `取回于 ${new Date(report.fetchedAt).toLocaleTimeString("zh-CN", { hour12: false })} · ${age < 60 ? `${age} 秒前` : `${Math.floor(age / 60)} 分钟前`}`}
+          </span>
+        </div>
+        <button className="text-button" onClick={onRefresh}>
+          ↻ 重新查询
+        </button>
+      </div>
+      <div className="asset-header">
+        <div className="asset-title">
+          <span className="token-icon">≋</span>
+          <div>
+            <h2>
+              {report.symbol} <span>{report.name}</span>
+            </h2>
+            <code title={report.mint}>{shortAddress(report.mint)}</code>
+            <span className="network-label"> Solana</span>
+          </div>
+        </div>
+        <button className="secondary" onClick={() => exportReport(report)}>
+          ↓ 导出快照
+        </button>
+      </div>
+      <MintEvidencePanel evidence={report.mintEvidence} demo={demo} />
+      {report.pools.length === 0 ? (
+        <div className="empty-start">
+          <h2>暂无已收录池子</h2>
+          <p>
+            数据源没有返回该地址的池子。这不代表代币不存在，也不代表交易失败。
+          </p>
+        </div>
+      ) : (
+        <>
+          <div className="metrics">
+            <Metric
+              label="基准池价格"
+              value={money(report.referencePrice)}
+              detail="已知流动性最高的有效池"
+            />
+            <Metric
+              label="样本池总流动性"
+              value={money(report.totalLiquidity, true)}
+              detail={`${report.pools.length} 个池 · 仅当前页样本`}
+            />
+            <Metric
+              label="最大价格偏差"
+              value={percent(report.maxDeviationPct)}
+              detail="相对基准的最大绝对偏差"
+            />
+            <Metric
+              label="最大池流动性占比"
+              value={percent(report.topSharePct)}
+              detail="已知流动性样本内的集中度"
+            />
+          </div>
+          <div className="analysis-grid">
+            <div className="panel distribution">
+              <div className="panel-heading">
+                <h3>流动性分布</h3>
+                <span>TOP 5 / 样本占比</span>
+              </div>
+              <div className="bars">
+                {report.pools.slice(0, 5).map((pool, index) => (
+                  <div className="bar-row" key={pool.address}>
+                    <div>
+                      <span>
+                        <i>{String(index + 1).padStart(2, "0")}</i>
+                        {pool.name}
+                      </span>
+                      <strong>{percent(pool.sharePct)}</strong>
+                    </div>
+                    <div className="bar-track">
+                      <div
+                        className={`bar-fill fill-${index}`}
+                        style={{
+                          width: `${Math.min(100, Math.max(0, Number(pool.sharePct ?? 0)))}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="panel insight">
+              <div className="panel-heading">
+                <h3>如何解读这份结果</h3>
+                <span>READ THE SIGNAL</span>
+              </div>
+              <div className="insight-item">
+                <span>01</span>
+                <p>
+                  <strong>价格偏差 ≠ 可兑现收益</strong>
+                  没有扣除手续费、滑点和路由成本，也不是同时刻的可执行报价。
+                </p>
+              </div>
+              <div className="insight-item">
+                <span>02</span>
+                <p>
+                  <strong>流动性集中，代表依赖集中</strong>
+                  占比仅覆盖返回的池子；池子总储备不等于目标代币的可成交深度。
+                </p>
+              </div>
+              <div className="insight-item">
+                <span>03</span>
+                <p>
+                  <strong>先核对，再下结论</strong>
+                  上游报告值未经独立链上储备验证。异常数值是核查线索，不是安全评级。
+                </p>
+              </div>
+            </div>
+          </div>
+          <PoolTable
+            pools={report.pools}
+            referencePool={report.referencePool}
+            demo={demo}
+          />
+        </>
+      )}
+      {report.warnings.length > 0 && (
+        <div className="warnings" role="status">
+          {report.warnings.map((w) => (
+            <p key={w}>△ {w}</p>
+          ))}
+        </div>
+      )}
+      <div className="provenance">
+        <div>
+          <span className="eyebrow">DATA PROVENANCE</span>
+          <p>
+            {demo ? (
+              "Synthetic data / 合成样本"
+            ) : (
+              <a href={report.sourceUrl} target="_blank" rel="noreferrer">
+                Data by {report.source} ↗
+              </a>
+            )}
+          </p>
+        </div>
+        <p>
+          Solana 主网 · 第一页，最多 {report.sampleLimit} 个池
+          <br />
+          取回时间不是逐笔成交时间；数据源可能有索引延迟。
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function Metric({
+  label,
+  value,
+  detail,
+}: {
+  label: string;
+  value: string;
+  detail: string;
+}) {
+  return (
+    <div className="metric">
+      <span>{label}</span>
+      <strong>{value}</strong>
+      <small>{detail}</small>
+    </div>
+  );
+}

@@ -1,0 +1,234 @@
+{
+  "mint": "So11111111111111111111111111111111111111112",
+  "symbol": "SOL",
+  "name": "Wrapped SOL",
+  "pools": [
+    {
+      "address": "2rf6SFCnqczznYW4ZZyF4xotCEkytbCDXuiZjM3XCgY5",
+      "name": "XMR / SOL",
+      "dex": "raydium-clmm",
+      "priceUsd": "66.008204142154070584999389421",
+      "liquidityUsd": "2183159692.7725",
+      "volume24hUsd": "1748110.06071944",
+      "deviationPct": "0.000000",
+      "sharePct": "20.8898"
+    },
+    {
+      "address": "BuUSrDuiEm6a2ARqvyuFeJLXBa33Hokj4mAHFBWYuHay",
+      "name": "MONERO / SOL",
+      "dex": "raydium-clmm",
+      "priceUsd": "67.278274316366584581678538885",
+      "liquidityUsd": "2169195600.1515",
+      "volume24hUsd": "2142682.86030101",
+      "deviationPct": "1.924110",
+      "sharePct": "20.7562"
+    },
+    {
+      "address": "EmcrVz9WW3pWc6Zty1QMQ76RCjHnSdNpj54Muv6NMvNp",
+      "name": "MONERO / SOL",
+      "dex": "raydium-clmm",
+      "priceUsd": "67.252323261075185010228873724",
+      "liquidityUsd": "2163671757.3878",
+      "volume24hUsd": "2815127.10477658",
+      "deviationPct": "1.884795",
+      "sharePct": "20.7033"
+    },
+    {
+      "address": "8cMgHPCdGTUxRgxtbBWss47dVK7Qeqi6F6Y4sPmDkatZ",
+      "name": "MONERO / SOL",
+      "dex": "raydium-clmm",
+      "priceUsd": "67.992515463613334339496782117",
+      "liquidityUsd": "2132617897.7486",
+      "volume24hUsd": "2724010.45377327",
+      "deviationPct": "3.006159",
+      "sharePct": "20.4062"
+    },
+    {
+      "address": "9wMeqFAU2S3ac9qkzgfiVcw2T6d8NsEhpwQWkpwmqh9b",
+      "name": "XRP / SOL",
+      "dex": "raydium-clmm",
+      "priceUsd": "67.111436791791",
+      "liquidityUsd": "746177045.5625",
+      "volume24hUsd": "1791326.4116497",
+      "deviationPct": "1.671357",
+      "sharePct": "7.1399"
+    },
+    {
+      "address": "3RmdxKBiVTj76sUQ49vdTYX9zzo1uyVPsWNgioiwrfQD",
+      "name": "NOF / SOL",
+      "dex": "pumpswap",
+      "priceUsd": "64.38616974843766677813610219472308749800115228",
+      "liquidityUsd": "287316457.8702",
+      "volume24hUsd": "159627.28120922",
+      "deviationPct": "-2.457322",
+      "sharePct": "2.7492"
+    },
+    {
+      "address": "5gD85Cqv6QMiY9S5JwcRHQb7Eps6LCpzJi9yFiCheSsD",
+      "name": "MOONBOY / SOL",
+      "dex": "raydium-clmm",
+      "priceUsd": "67.772269704473158409312948603",
+      "liquidityUsd": "164188565.7019",
+      "volume24hUsd": "459538.252224841",
+      "deviationPct": "2.672494",
+      "sharePct": "1.5711"
+    },
+    {
+      "address": "528RWpJhymsHWNVWiVkckeZVv9595drEJrFUYK7DH6u8",
+      "name": "KAS / SOL",
+      "dex": "raydium-clmm",
+      "priceUsd": "69.316942878338551732206656358",
+      "liquidityUsd": "163923838.3976",
+      "volume24hUsd": "269642.385331585",
+      "deviationPct": "5.012617",
+      "sharePct": "1.5685"
+    },
+    {
+      "address": "EqkK73VceziKT5Y1ZwY4MEp8ggMNFSkRDUUHQVSDZUt1",
+      "name": "NNGT / SOL",
+      "dex": "raydium-clmm",
+      "priceUsd": "65.965451418902586310962284715",
+      "liquidityUsd": "163692767.6497",
+      "volume24hUsd": "1612052.91728296",
+      "deviationPct": "-0.064769",
+      "sharePct": "1.5663"
+    },
+    {
+      "address": "A4zagFTqXkJhgz1PA6VDoxXuV1JqnS1K7uWNA9DoXLeY",
+      "name": "hbar / SOL",
+      "dex": "raydium-clmm",
+      "priceUsd": "68.095569879168441955531537848",
+      "liquidityUsd": "163650830.8483",
+      "volume24hUsd": "1732462.78321648",
+      "deviationPct": "3.162282",
+      "sharePct": "1.5659"
+    },
+    {
+      "address": "BJbkkbFao2ePCptuoMoRCeqJhLbFxXNF1QsGBQi3eh37",
+      "name": "jimmy / SOL",
+      "dex": "raydium-clmm",
+      "priceUsd": "68.32767043538",
+      "liquidityUsd": "62650247.1418",
+      "volume24hUsd": "408222.84389988",
+      "deviationPct": "3.513906",
+      "sharePct": "0.5995"
+    },
+    {
+      "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+      "name": "SOL / USDC",
+      "dex": "orca",
+      "priceUsd": "67.2591907444",
+      "liquidityUsd": "17328039.1046",
+      "volume24hUsd": "232489070.222515",
+      "deviationPct": "1.895199",
+      "sharePct": "0.1658"
+    },
+    {
+      "address": "58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2",
+      "name": "SOL / USDC",
+      "dex": "raydium",
+      "priceUsd": "67.289061566",
+      "liquidityUsd": "10152839.6768",
+      "volume24hUsd": "5389005.59659711",
+      "deviationPct": "1.940452",
+      "sharePct": "0.0971"
+    },
+    {
+      "address": "3ucNos4NbumPLZNWztqGHNFFgkHeRMBQAVemeeomsUxv",
+      "name": "SOL / USDC",
+      "dex": "raydium-clmm",
+      "priceUsd": "67.2591907444",
+      "liquidityUsd": "5285180.334",
+      "volume24hUsd": "46351249.1467282",
+      "deviationPct": "1.895199",
+      "sharePct": "0.0506"
+    },
+    {
+      "address": "CeaZcxBNLpJWtxzt58qQmfMBtJY8pQLvursXTJYGQpbN",
+      "name": "cbBTC / SOL",
+      "dex": "orca",
+      "priceUsd": "67.198766347700295138937880269",
+      "liquidityUsd": "4179428.6245",
+      "volume24hUsd": "9532476.90830449",
+      "deviationPct": "1.803658",
+      "sharePct": "0.0400"
+    },
+    {
+      "address": "HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF",
+      "name": "WETH / SOL",
+      "dex": "orca",
+      "priceUsd": "67.1212129376912",
+      "liquidityUsd": "3798315.0238",
+      "volume24hUsd": "29027607.4789596",
+      "deviationPct": "1.686167",
+      "sharePct": "0.0363"
+    },
+    {
+      "address": "2TAgfogn8JRwwTnsGKUa6WUT5Xdv1iMEzfEDMor68X9C",
+      "name": "ZEC / SOL",
+      "dex": "orca",
+      "priceUsd": "67.259190744389673586192683739",
+      "liquidityUsd": "3503547.1081",
+      "volume24hUsd": "24840762.1703725",
+      "deviationPct": "1.895199",
+      "sharePct": "0.0335"
+    },
+    {
+      "address": "BGm1tav58oGcsQJehL9WXBFXF7D27vZsKefj4xJKD5Y",
+      "name": "SOL / USDC",
+      "dex": "meteora",
+      "priceUsd": "67.2447697467",
+      "liquidityUsd": "2699595.0302",
+      "volume24hUsd": "14570046.1841553",
+      "deviationPct": "1.873351",
+      "sharePct": "0.0258"
+    },
+    {
+      "address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+      "name": "SOL / USDC",
+      "dex": "meteora",
+      "priceUsd": "67.1817842431",
+      "liquidityUsd": "2294406.376",
+      "volume24hUsd": "35512615.6786255",
+      "deviationPct": "1.777931",
+      "sharePct": "0.0220"
+    },
+    {
+      "address": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+      "name": "SOL / USDC",
+      "dex": "pancakeswap-v3-solana",
+      "priceUsd": "67.2591907444",
+      "liquidityUsd": "1358508.5866",
+      "volume24hUsd": "29570868.7288615",
+      "deviationPct": "1.895199",
+      "sharePct": "0.0130"
+    }
+  ],
+  "source": "GeckoTerminal",
+  "sourceUrl": "https://www.geckoterminal.com/",
+  "fetchedAt": "2026-12-04T05:20:51.873724961Z",
+  "cacheState": "live",
+  "referencePool": "2rf6SFCnqczznYW4ZZyF4xotCEkytbCDXuiZjM3XCgY5",
+  "referencePrice": "66.008204142154070584999389421",
+  "totalLiquidity": "10450844561.097000",
+  "topSharePct": "20.8898",
+  "maxDeviationPct": "5.012617",
+  "warnings": [],
+  "sampleLimit": 20,
+  "mintEvidence": {
+    "status": "unknown",
+    "reason": "RPC 暂时不可用，账户核验结果未知。",
+    "network": "unverified",
+    "genesisHash": "",
+    "commitment": "finalized",
+    "slot": null,
+    "checkedAt": "2026-12-04T05:20:51.315413127Z",
+    "owner": "",
+    "program": "",
+    "decimals": null,
+    "supplyRaw": null,
+    "mintAuthority": null,
+    "freezeAuthority": null,
+    "extensions": []
+  }
+}

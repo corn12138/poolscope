@@ -1,0 +1,18 @@
+{
+  "health": {
+    "status": "ok"
+  },
+  "demoState": "demo",
+  "demoEvidence": null,
+  "htmlServed": true,
+  "uid": "10001",
+  "readonlyRootfs": true,
+  "memoryBytes": 134217728,
+  "capDrop": [
+    "ALL"
+  ],
+  "image": "sha256:818c5efac67e89aab1fa883aed14cd8ac550565538f9cc15c70b191cc2ba27af",
+  "startedVia": "Docker Engine raw socket; Desktop start proxy stalled",
+  "dockerHealth": "healthy",
+  "restartHealth": "passed"
+}

@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+node_modules/
+web/dist/
+bin/
+.local/
+coverage/
+*.log
+.DS_Store

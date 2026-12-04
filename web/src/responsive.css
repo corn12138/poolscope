@@ -1,0 +1,139 @@
+@media (max-width: 1200px) {
+  .app-shell .sidebar {
+    width: 190px;
+  }
+  .app-shell main {
+    margin-left: 190px;
+  }
+  .app-shell .workspace {
+    padding: 30px;
+  }
+  .app-shell .metric {
+    padding: 18px 15px;
+  }
+  .app-shell .metric > strong {
+    font-size: 25px;
+  }
+  .app-shell .query-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 900px) {
+  .app-shell .sidebar {
+    display: none;
+  }
+  .app-shell main {
+    margin-left: 0;
+  }
+  .app-shell .topbar {
+    padding: 0 25px;
+    height: 62px;
+  }
+  .app-shell .analysis-grid {
+    grid-template-columns: 1fr;
+  }
+  .app-shell .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .app-shell .metric:nth-child(2) {
+    border-right: 0;
+  }
+  .app-shell .metric:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--border);
+  }
+  .app-shell .metric:nth-child(3) {
+    border-right: 1px solid var(--border);
+  }
+}
+@media (max-width: 540px) {
+  .app-shell .workspace {
+    padding: 26px 16px;
+  }
+  .app-shell .topbar {
+    padding: 0 16px;
+    font-size: 10px;
+  }
+  .app-shell .intro h1 {
+    font-size: 28px;
+  }
+  .app-shell .intro p {
+    font-size: 12px;
+  }
+  .app-shell .mobile-break {
+    display: block;
+  }
+  .app-shell .query-panel {
+    padding: 17px;
+    margin: 23px 0;
+  }
+  .app-shell .search-row {
+    flex-direction: column;
+  }
+  .app-shell .primary {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .app-shell .query-footer > div {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .app-shell .query-footer {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+  .app-shell .capabilities {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .app-shell .empty-start {
+    padding: 40px 16px;
+  }
+  .app-shell .data-status {
+    align-items: flex-start;
+  }
+  .app-shell .data-status > div {
+    gap: 7px;
+  }
+  .app-shell .data-status .text-button {
+    flex-shrink: 0;
+  }
+  .app-shell .asset-title h2 > span {
+    display: block;
+    margin: 4px 0;
+    max-width: 170px;
+  }
+  .app-shell .asset-title h2 {
+    font-size: 18px;
+  }
+  .app-shell .token-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .app-shell .metric > strong {
+    font-size: 23px;
+  }
+  .app-shell .panel-heading {
+    padding: 17px;
+  }
+  .app-shell .bars {
+    padding: 18px;
+  }
+  .app-shell .provenance {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .app-shell .page-footer {
+    flex-direction: column;
+    gap: 10px;
+    line-height: 1.8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition: none !important;
+  }
+}
