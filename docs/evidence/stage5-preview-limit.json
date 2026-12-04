@@ -1,0 +1,10 @@
+{
+  "count": 62,
+  "statusCounts": {
+    "200": 59,
+    "429": 3
+  },
+  "allRequestIDs": true,
+  "limitsValid": true,
+  "spoofedIPsDidNotBypass": true
+}

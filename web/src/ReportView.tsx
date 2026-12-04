@@ -3,6 +3,9 @@ import type { Report } from "./model";
 import { money, percent, shortAddress } from "./format";
 import { PoolTable } from "./PoolTable";
 import { MintEvidencePanel } from "./MintEvidencePanel";
+import { ResearchBrief } from "./research/ResearchBrief";
+import { dataAttribution } from "./research/markdown";
+import { downloadText } from "./download";
 
 function exportReport(report: Report) {
   const content = {
@@ -13,16 +16,11 @@ function exportReport(report: Report) {
       "First page; up to 20 provider-indexed Solana pools. Price deviation is not executable profit.",
     exportedAt: new Date().toISOString(),
   };
-  const url = URL.createObjectURL(
-    new Blob([JSON.stringify(content, null, 2)], { type: "application/json" }),
+  downloadText(
+    JSON.stringify(content, null, 2),
+    "application/json",
+    `poolscope-${report.mint}-${report.cacheState}.json`,
   );
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = `poolscope-${report.mint}-${report.cacheState}.json`;
-  document.body.append(anchor);
-  anchor.click();
-  anchor.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export function ReportView({
@@ -38,6 +36,7 @@ export function ReportView({
     return () => window.clearInterval(timer);
   }, []);
   const demo = report.cacheState === "demo";
+  const attribution = dataAttribution(report);
   const age = Math.max(
     0,
     Math.floor((now - Date.parse(report.fetchedAt)) / 1000),
@@ -81,6 +80,7 @@ export function ReportView({
           ↓ 导出快照
         </button>
       </div>
+      <ResearchBrief report={report} stale={stale} />
       <MintEvidencePanel evidence={report.mintEvidence} demo={demo} />
       {report.pools.length === 0 ? (
         <div className="empty-start">
@@ -190,8 +190,12 @@ export function ReportView({
             {demo ? (
               "Synthetic data / 合成样本"
             ) : (
-              <a href={report.sourceUrl} target="_blank" rel="noreferrer">
-                Data by {report.source} ↗
+              <a
+                href={attribution.url ?? undefined}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {attribution.label} ↗
               </a>
             )}
           </p>

@@ -1,6 +1,6 @@
 # 阶段 05：Vercel Preview 与共享状态
 
-目标：React/Vite 与 Go API 作为同一 Vercel Services Preview 部署，使用独立的免费 Upstash Redis。Services 和原生 Go 运行时目前为 Beta；本阶段不发布 Production。
+目标：React/Vite 与 Go API 作为同一 Vercel Services Preview 部署，使用独立的免费 Upstash Redis。Services 和原生 Go 运行时目前为 Beta；完整应用只部署 Preview；经用户明确同意，仅用无功能静态占位页完成首次 Production 初始化。
 
 ## 开工前验收条件
 
@@ -30,16 +30,20 @@
 
 2026-12-04：
 
-- Vercel 团队 `cornpeters-projects` 的 `poolscope` 项目已创建；没有部署完成，也没有发布应用到 Production。
+- Vercel 团队 `cornpeters-projects` 的 `poolscope` 完整 Preview 已 READY： https://poolscope-16rebk4gk-cornpeters-projects.vercel.app/ ，源提交 `439b45a`，target=preview。应用未发布 Production。
 - 独立 Upstash `poolscope-preview` 已创建，Free、iad1、250 MB、500,000 commands/月，Eviction=False、Prod Pack=False。已仅连接 Preview，凭据为 Secret。
 - CoinGecko Pro、Helius、IP HMAC secret、共享命名空间已配置到 Preview；原本的本地 `.env` 未覆盖。秘密通过受保护的 stdin 或平台集成写入。
 - Go race 测试通过，包含真实 Redis 的跨实例请求合并、并发 8、滚动 20 次/分钟加载额度、入口 60/300、RPC 8/秒、租约失效与 fencing、失败冷却、stale/过期、损坏/未来缓存、取消及 Redis 故障关闭。Go vet 通过。29 项前端测试、格式检查、TypeScript/生产构建及 npm audit 通过（0 vulnerabilities）。
 - 真实 Upstash REST + CoinGecko + Helius：WSOL live 查询 2365 ms，立即再次查询 fresh 724 ms，两个响应 fetchedAt 相同且链上证据 verified。原始响应保存在 `evidence/stage5-local-upstash.json`。这是本机网络观测，不是云端延迟承诺。
 - 实测一次 Redis 连接超过 1500 ms：返回 `SHARED_UNAVAILABLE` / HTTP 503，未加载上游；独立手动查询恢复后正常返回。没有自动重发变更。
 - 真实 HTTP 限流：连续 61 个请求（此前窗口内已有请求），57 个 200、4 个 429；全部有 request ID，429 带 Retry-After=60。伪造转发 IP 未绕过限额，详见 `evidence/stage5-http-limit.json`。
-- 浏览器已观察到本机共享模式的真实行情、Solana 主网、finalized 与 Mint 基础结构已核验，截图为 `evidence/stage5-local-shared.png`。本轮 stale/限流/依赖故障通过服务与 HTTP 验证，未补做这些状态的浏览器交互；Preview 浏览器、云端请求来源与云端故障尚未验收。
+- 本地共享模式截图保留在 `evidence/stage5-local-shared.png`。Preview 已实际展示 WSOL/PYUSD 的 CoinGecko 数据、主网 finalized mint 核验，并点击导出 JSON；见 `stage5-preview-success.png`、`stage5-preview-pyusd.json` 和 `stage5-preview-export.json`。
+- Preview 同 mint 的 8 次并发查询均 HTTP 200 / fresh，原 fetchedAt 一致；本次是热缓存验证，不宣称云端冷缓存跨实例测试。冷请求合并由真实 Redis 多实例测试证明。
+- Preview 入口限流：62 个请求中 59 个 200、3 个 429（窗口内已有请求），429 带 Retry-After=60 和请求 ID；伪造转发头未绕过限流。浏览器实际显示一分钟后重试。证据 `stage5-preview-limit.json`、`stage5-preview-rate-limit.png`。
+- 在独立临时 Preview 上使用仅该部署的无效 Redis 端点，实际 HTTP 503 / SHARED_UNAVAILABLE，浏览器显示共享限流不可用；日志中无上游缓存加载。测试部署已删除，项目环境变量未更改。见 `stage5-preview-redis-failure.json/png`。
+- 对真实 WSOL 缓存注入 15 秒 TTL 的受控上游失败标记，HTTP 200 / stale，时间仍为 08:11:04.596268253Z；实际浏览器显示旧数据，未伪造快照内容。标记自动到期，后续真实查询恢复 live / verified。它验证故障分支，不代表 CoinGecko 真实发生故障。见 `stage5-preview-stale.json/png`。
 - Vercel dry-run 排除了 `.env`、`.env.local`、`.local`、`.git`、`.vercel`、文档及本地构建产物；源文件与前端产物未发现本项目真实 key。
 
-当前部署门槛：CLI 对全新项目的显式 Preview 请求返回 “This project has no deployments yet, and a project's first deployment is assigned to Production”。已准备无功能、无 API、无密钥的静态占位页，等待用户允许首次初始化后再部署完整 Preview。不能把本地通过记作 Preview 已上线。
+首次初始化已获用户批准并完成：占位部署 `dpl_6iYDp4Srnnq1UcaYnt18LMyWpuQ8` 仅静态 HTML/config、无 API/密钥，使用 --skip-domain，productionUrl=null。完整应用仍在受 Vercel Authentication 保护的 Preview；评委免登录入口尚未发布。
 
 免费资源不等于生产 SLA。正式公开前仍需容量、月度配额监控/告警、供应商授权有效期、回滚与正式上线运行保障评估。CoinGecko 赛事授权至 2026-12-31；不自动升级付费资源。

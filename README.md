@@ -23,6 +23,10 @@ bash scripts/start.sh
 
 端口冲突时可用 `LISTEN_ADDR=127.0.0.1:18088 bash scripts/start.sh`；对应打开 18088。开发热更新：终端一在 `server` 下运行 `go run -buildvcs=false ./cmd/api`，终端二在 `web` 下运行 `npm run dev`，访问 http://127.0.0.1:15187 。
 
+## 可复核研究简报
+
+每次查询直接给出两个问题的证据：移除最大池后剩多少样本流动性，以及多少正价格严格偏离未加权中位数超过 10%。缺失值不补零，所有计算用 BigInt 保留十进制精度。点击“下载英文简报”获得结论、公式、原始池地址/数值、取回时间、署名和限制；无需新增 API 请求。10% 只是公开的筛查阈值，移除样本不是交易模拟，中位数不是公允价。
+
 ## 对比两次查询
 
 1. 查询一个 mint，点击“导出快照”保存 A。
@@ -62,7 +66,7 @@ The local service now uses an authorized Helius Free mainnet API key through `SO
 - Request identity is never a token symbol. Missing values stay null. Empty coverage does not mean nonexistent token or failed transaction.
 - 30-second cache; up to 5-minute stale data only with explicit warnings and unchanged original timestamp. With Redis configured, all instances share atomic leases, at most 8 in-flight loads and a sliding 20-load/minute provider quota. Local keyless development retains a 128-entry in-memory cache and per-process quotas.
 - Market upstream 8-second timeout and 2 MiB response cap; independent RPC 5-second total budget and 1 MiB response cap; no automatic retry. UI 12-second timeout, abort on change/unmount, generation guard for late responses.
-- Shared ingress limits: 60 API requests/minute per IPv4 or IPv6 /64, and 300/minute globally. Client identities use HMAC, expire after the window and are never logged. Only Vercel runtime trusts its overwritten forwarded IP header. Redis failures fail closed with HTTP 503; no fallback to per-process cloud quotas.
+- Shared ingress limits: 60 API requests/minute per IPv4 or IPv6 /64, and 300/minute globally. Client identities use HMAC, expire after the window and are never logged. Only Vercel runtime trusts its canonical X-Vercel-Forwarded-For header; missing or malformed identities are rejected. Redis failures fail closed with HTTP 503; no fallback to per-process cloud quotas.
 - Each individual RPC call reserves a shared 8-call/second budget. Exhaustion or Redis failure preserves `unknown` chain evidence. Cache ownership expires after 10 seconds; old owners cannot overwrite successor snapshots. Failed loads have a 5-second cooldown and are not retried automatically.
 - Only the first 20 indexed pools are sampled. Total pool reserve is not a mint's own tradeable depth. Concentration and price deviations are snapshot observations, with fee/slippage/time/coverage limitations.
 
@@ -102,7 +106,7 @@ Keep every secret out of `VITE_*`. Vercel startup rejects missing shared-state c
 npx vercel@68.6.0 deploy --environment preview --scope cornpeters-projects --project poolscope --yes
 ```
 
-A new project's first deployment is assigned to Production by Vercel; the explicit Preview command refuses that case. Complete an explicitly approved initialization first. Use `vercel curl <exact-preview-url>/healthz` for protected Preview tests; do not disable Deployment Protection. The shared Free Redis database has 500,000 commands/month and 250 MB storage, with eviction disabled so quota/lease keys cannot disappear under memory pressure. Free quota exhaustion produces unavailable responses, not paid upgrades or unbounded upstream traffic.
+The explicitly approved first-deployment initialization is complete: a static placeholder only, without application APIs or secrets, and no domain assignment. The full application is deployed to Preview, not Production. Verified stage 05 Preview: https://poolscope-16rebk4gk-cornpeters-projects.vercel.app/ (Vercel Authentication required). Use `vercel curl <exact-preview-url>/healthz` for protected Preview tests; do not disable Deployment Protection. The shared Free Redis database has 500,000 commands/month and 250 MB storage, with eviction disabled so quota/lease keys cannot disappear under memory pressure. Free quota exhaustion produces unavailable responses, not paid upgrades or unbounded upstream traffic.
 
 ## Deployment
 
@@ -113,6 +117,10 @@ docker run --rm --name poolscope-local --read-only -p 127.0.0.1:18087:8080 --env
 ```
 
 The runtime runs as a non-root user. `/healthz` is process liveness, not external-provider readiness. Logs contain request ID, method, HTTP status, duration and cache decisions, not keys or provider error bodies. Multiple replicas require the same Redis namespace and quotas. Public production release additionally needs monitoring, capacity budgets, restart/rollback validation and credential rotation. The stage 04 image passed non-root/read-only internal HTTP and real Helius checks; local Docker host forwarding was not verified. Stage 05 targets native Vercel Services, independently of local Docker networking.
+
+## Hackathon build scope
+
+PoolScope was built as a separate hackathon project from 4 December 2026, outside the Dayxx learning exercises. The new work includes the Go provider and mainnet mint-verification pipeline, research dashboard, exact-decimal snapshot comparison, distributed cache/quotas, protected Vercel Preview, and reproducible research-brief export. Repository commits document the build; no training exercise is represented as production employment.
 
 ## Submission
 
