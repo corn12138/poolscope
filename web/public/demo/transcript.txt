@@ -1,0 +1,33 @@
+PoolScope — Research you can verify
+Actual browser footage with synthetic English narration. Recorded 4 December 2026.
+
+01 / The question
+A stable price can hide concentrated liquidity. PoolScope makes the evidence visible.
+This is a read-only Solana research workspace, built for analysts who need a finding they can explain and reproduce.
+
+02 / A real observation
+Start with PYUSD. We identify the token by its exact mint address, never by a ticker alone.
+The server fetches the first twenty indexed pools from CoinGecko. The page preserves the source, retrieval time, and coverage.
+
+03 / Two questions, two answers
+In this captured observation, removing the largest pool leaves about forty percent of known sample liquidity.
+Yet none of the twenty usable prices crosses our disclosed ten percent median deviation screen.
+Price agreement and liquidity diversification are different questions. One liquidity value is missing. We preserve that gap instead of inventing a zero.
+
+04 / Trace the boundary
+Open the calculation method to inspect the formulas and limits. This is a first-page observation, not a withdrawal simulation.
+Separately, Solana RPC checks the mainnet identity and the mint account at finalized commitment.
+PYUSD uses Token-2022. We verify the base mint structure, not token extensions, pool reserves, or price correctness.
+
+05 / Export and reproduce
+Download the English research brief and the original JSON. Both retain the evidence and attribution.
+A separate Python Decimal calculation reproduces the result offline, independently of the interface arithmetic. No key or network is required.
+The saved observation is available beside this video, so anyone can challenge the conclusion.
+
+06 / Compare with care
+Import an earlier snapshot and the new export. The files stay in the browser and are matched by exact pool address.
+Changes in sample membership do not prove a pool opened or closed. Missing values remain unknown, and unsigned imports cannot create trusted verification badges.
+
+07 / Research that travels
+The public demo needs no login or wallet. Credentials stay on the server, behind shared caching, quotas, and bounded timeouts.
+The repository includes tests, setup instructions, and reproducible evidence. PoolScope turns a market query into a research note someone else can verify.

@@ -1,3 +1,5 @@
+> 中文技术记录：本文件保留公开发布前的阶段状态。当前公开链接、视频与运行方法以根目录 README 和阶段 08 为准。
+
 # PoolScope
 
 A read-only Solana liquidity research tool for the Long Tail hackathon, Analytics, Data & Media track.

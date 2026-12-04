@@ -197,7 +197,11 @@ function Workspace() {
           )}
           <SnapshotCompare />
           <footer className="page-footer">
-            <span>POOLSCOPE / Research with evidence.</span>
+            <span>
+              POOLSCOPE / Research with evidence. ·{" "}
+              <a href="/demo/">{t("观看演示")}</a> ·{" "}
+              <a href="https://github.com/corn12138/poolscope">GitHub ↗</a>
+            </span>
             <span>{t("只读快照 · 不连接钱包 · 手动刷新")}</span>
           </footer>
         </div>

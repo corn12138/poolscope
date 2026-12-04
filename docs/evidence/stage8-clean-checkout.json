@@ -1,0 +1,11 @@
+{
+  "checkout": "anonymous HTTPS clone",
+  "commit": "5c0d3c14754952c1afffa8e111fa820ea75ca1c9",
+  "credentialsProvided": false,
+  "health": {
+    "status": "ok"
+  },
+  "syntheticPools": 3,
+  "frontendBuild": "passed",
+  "processShutdown": "verified after test"
+}

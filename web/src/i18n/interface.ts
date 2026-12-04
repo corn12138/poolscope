@@ -1,4 +1,5 @@
 export const interfaceMessages: Record<string, string> = {
+  观看演示: "Watch the demo",
   "请输入有效的 Solana mint 地址，不是代币名称或交易签名。":
     "Enter a valid Solana mint address, not a token name or transaction signature.",
   "PoolScope 首页": "PoolScope home",

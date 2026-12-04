@@ -1,0 +1,15 @@
+{
+  "conclusion": "success",
+  "headSha": "5c0d3c14754952c1afffa8e111fa820ea75ca1c9",
+  "url": "https://github.com/corn12138/poolscope/actions/runs/47325669924",
+  "jobs": [
+    {
+      "name": "secrets",
+      "conclusion": "success"
+    },
+    {
+      "name": "verify",
+      "conclusion": "success"
+    }
+  ]
+}

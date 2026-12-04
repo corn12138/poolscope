@@ -1,10 +1,10 @@
 # PoolScope — three-minute demo script
 
-Status: ready-to-record script; no public video has been recorded or uploaded. Record the deployed build after confirming judge access. Never show provider dashboards, local environment files, account pages or terminal authentication output.
+Status: the recorded cut is approximately 2 minutes 11 seconds. It uses actual public-browser interactions, synthetic English narration and captions. The final transcript is in `web/public/demo/transcript.txt`; the recorded JSON and offline computation are beside it. This document is the longer rehearsal outline. Never show provider dashboards, local environment files, account pages or authentication output.
 
 ## 0:00–0:25 — The research question
 
-Screen: open the latest Preview with `?lang=en`. Show the two real research examples, then choose the PYUSD card. The exact issuer-confirmed mint is inserted automatically.
+Screen: open the public workspace with `?lang=en`. Show the two real research examples, then choose the PYUSD card. The exact issuer-confirmed mint is inserted automatically.
 
 > A token can have similar prices across many pools while still depending heavily on one pool. PoolScope helps Solana researchers separate those two questions, then share the evidence behind their conclusions. You start with an exact mint address, not a ticker that another token could copy.
 
@@ -27,7 +27,7 @@ Screen: expand calculation methods, point to the pool source link, then show min
 Screen: download the English brief and JSON. Open the downloaded Markdown. In a prepared terminal, run only the safe reproduction command below.
 
 ```bash
-python3 scripts/reproduce-brief.py docs/evidence/stage6-preview-pyusd.json
+python3 scripts/reproduce-brief.py web/public/demo/sample.json
 ```
 
 > The English brief includes the observations, formulas, all original pool values and attribution. The interface uses exact integer arithmetic. This separate Python Decimal script independently reproduces the calculations from the JSON, without an API key or network call. A reader can challenge the conclusion instead of trusting an opaque score.
@@ -42,7 +42,7 @@ Screen: import archived snapshot A and the newly exported B into Snapshot Compar
 
 Screen: return to the brief; show the README and test summary if time permits.
 
-> Behind this read-only workflow are a Go API, server-only credentials, shared Redis caching and quotas, and a Vercel Preview. Old data retains its timestamp, and dependency failures have explicit states. PoolScope turns a market-data query into a transparent, reproducible research note.
+> Behind this read-only workflow are a Go API, server-only credentials, shared Redis caching and quotas, and a public Vercel deployment. Old data retains its timestamp, and dependency failures have explicit states. PoolScope turns a market-data query into a transparent, reproducible research note.
 
 ## Recording checklist
 

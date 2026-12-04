@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Watch PoolScope turn real Solana pool observations into a transparent, reproducible research brief. No login required." />
+    <meta property="og:title" content="PoolScope — Research you can verify" />
+    <meta property="og:description" content="A real PYUSD walkthrough: liquidity dependence, price agreement, independent mint verification and offline reproduction." />
+    <meta property="og:image" content="https://poolscope-umber.vercel.app/demo/poster.jpg" />
+    <title>PoolScope · Watch the demo</title>
+    <link rel="stylesheet" href="/demo/video.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/?lang=en">◒ PoolScope</a>
+      <nav aria-label="Project links">
+        <a href="https://github.com/corn12138/poolscope">Source code ↗</a>
+        <a class="button" href="/?lang=en">Try it live ↗</a>
+      </nav>
+    </header>
+    <main>
+      <p class="eyebrow">LONG TAIL / ANALYTICS, DATA &amp; MEDIA</p>
+      <h1>A stable price can hide<br />concentrated liquidity.</h1>
+      <p class="intro">From a real Solana observation to a research note someone else can verify.</p>
+      <video controls playsinline preload="metadata" poster="/demo/poster.jpg" aria-label="PoolScope real-data demonstration with English narration and captions">
+        <source src="/demo/poolscope-demo.mp4" type="video/mp4" />
+        <track kind="captions" src="/demo/captions.vtt" srclang="en" label="English" />
+        <p><a href="/demo/poolscope-demo.mp4">Download the demonstration video</a>.</p>
+      </video>
+      <p class="media-note">Actual browser interactions · Captured 4 December 2026 · English synthetic narration · Open English captions</p>
+      <div class="details">
+        <section>
+          <h2>Follow the evidence</h2>
+          <ol>
+            <li>Query the exact PYUSD mint, not a shared ticker.</li>
+            <li>Separate liquidity dependence from price agreement.</li>
+            <li>Inspect source, time, coverage and finalized mint evidence.</li>
+            <li>Export, reproduce offline and compare two observations.</li>
+          </ol>
+        </section>
+        <section>
+          <h2>Reproduce this recording</h2>
+          <p>The values in the video are frozen observations, not current quotes. Market data is powered by <a href="https://www.coingecko.com/en/api/">CoinGecko API</a>.</p>
+          <div class="downloads">
+            <a href="/demo/sample.json" download>Original JSON ↓</a>
+            <a href="/demo/research-brief.md" download>Research brief ↓</a>
+            <a href="/demo/transcript.txt">Read transcript ↗</a>
+            <a href="/demo/reproduction.html">Independent calculation ↗</a>
+            <a href="/demo/poolscope-demo.mp4" download>Download MP4 ↓</a>
+          </div>
+          <p class="note">First-page samples only. Mint verification does not verify prices or reserves. This read-only tool does not give trading or safety ratings.</p>
+        </section>
+      </div>
+    </main>
+    <footer>POOLSCOPE / Research with evidence. <a href="/?lang=zh">中文工作台 ↗</a></footer>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.268
+A stable price can hide concentrated liquidity. PoolScope makes the evidence visible.
+
+00:00:05.268 --> 00:00:11.930
+This is a read-only Solana research workspace, built for analysts who need a finding they can explain and reproduce.
+
+00:00:13.030 --> 00:00:19.510
+Start with PYUSD. We identify the token by its exact mint address, never by a ticker alone.
+
+00:00:19.510 --> 00:00:27.092
+The server fetches the first twenty indexed pools from CoinGecko. The page preserves the source, retrieval time, and coverage.
+
+00:00:28.192 --> 00:00:34.377
+In this captured observation, removing the largest pool leaves about forty percent of known sample liquidity.
+
+00:00:34.377 --> 00:00:39.966
+Yet none of the twenty usable prices crosses our disclosed ten percent median deviation screen.
+
+00:00:39.966 --> 00:00:48.695
+Price agreement and liquidity diversification are different questions. One liquidity value is missing. We preserve that gap instead of inventing a zero.
+
+00:00:49.795 --> 00:00:57.300
+Open the calculation method to inspect the formulas and limits. This is a first-page observation, not a withdrawal simulation.
+
+00:00:57.300 --> 00:01:03.073
+Separately, Solana RPC checks the mainnet identity and the mint account at finalized commitment.
+
+00:01:03.073 --> 00:01:12.497
+PYUSD uses Token-2022. We verify the base mint structure, not token extensions, pool reserves, or price correctness.
+
+00:01:13.597 --> 00:01:19.212
+Download the English research brief and the original JSON. Both retain the evidence and attribution.
+
+00:01:19.212 --> 00:01:28.102
+A separate Python Decimal calculation reproduces the result offline, independently of the interface arithmetic. No key or network is required.
+
+00:01:28.102 --> 00:01:33.525
+The saved observation is available beside this video, so anyone can challenge the conclusion.
+
+00:01:34.625 --> 00:01:41.251
+Import an earlier snapshot and the new export. The files stay in the browser and are matched by exact pool address.
+
+00:01:41.251 --> 00:01:50.758
+Changes in sample membership do not prove a pool opened or closed. Missing values remain unknown, and unsigned imports cannot create trusted verification badges.
+
+00:01:51.858 --> 00:01:59.799
+The public demo needs no login or wallet. Credentials stay on the server, behind shared caching, quotas, and bounded timeouts.
+
+00:01:59.799 --> 00:02:09.738
+The repository includes tests, setup instructions, and reproducible evidence. PoolScope turns a market query into a research note someone else can verify.

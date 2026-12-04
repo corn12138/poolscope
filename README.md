@@ -8,10 +8,12 @@ source-attributed research brief that another person can reproduce.
 
 [Live workspace](https://poolscope-umber.vercel.app/?lang=en) ·
 [中文](https://poolscope-umber.vercel.app/?lang=zh) ·
+[Watch the demo](https://poolscope-umber.vercel.app/demo/) ·
 [Verification workflow](https://github.com/corn12138/poolscope/actions/workflows/ci.yml)
 
-Public release preparation is in progress. The release record will confirm
-anonymous access and video playback after deployment; this is not a submission receipt.
+The public workspace is accessible without login. See the [release record](docs/阶段08-公开交付.md)
+for deployment, anonymous access, video and CI evidence. Publication is separate
+from the final hackathon submission.
 
 ## The research question
 
