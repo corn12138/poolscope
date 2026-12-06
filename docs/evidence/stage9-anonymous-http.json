@@ -1,0 +1,171 @@
+{
+  "base": "https://poolscope-umber.vercel.app",
+  "authentication": "Browser fetch credentials=omit; extra HTTP headers cleared; no Authorization/bypass; redirects rejected",
+  "verifiedResourceBodies": [
+    "assets/model-DFaUWVio.js",
+    "assets/index-BEUH7y5h.js",
+    "assets/index-D0YZ27nS.css",
+    "assets/SnapshotComparison-CozUaSgM.js",
+    "/demo/",
+    "video.css",
+    "captions.vtt",
+    "transcript.txt",
+    "sample.json",
+    "brief.md",
+    "reproduction.html"
+  ],
+  "requests": [
+    {
+      "path": "/demo/poolscope-demo.mp4",
+      "status": 206,
+      "bytes": 4096,
+      "headers": {
+        "accept-ranges": "bytes",
+        "access-control-allow-origin": "*",
+        "age": "138",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-disposition": "inline; filename=\"poolscope-demo.mp4\"",
+        "content-length": "4096",
+        "content-range": "bytes 0-4095/5171809",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+        "content-type": "video/mp4",
+        "date": "Sun, 06 Dec 2026 01:23:22 GMT",
+        "etag": "\"e06f2179c88ec7aa97922bbb97ee4ab7\"",
+        "last-modified": "Sun, 06 Dec 2026 01:21:03 GMT",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "server": "Vercel",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-vercel-cache": "HIT",
+        "x-vercel-id": "iad1::d8vbm-1796520202106-7dc30feca417"
+      }
+    },
+    {
+      "path": "/healthz",
+      "status": 200,
+      "bytes": 16,
+      "headers": {
+        "age": "0",
+        "cache-control": "no-store",
+        "content-length": "16",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sun, 06 Dec 2026 01:23:22 GMT",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "server": "Vercel",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-request-id": "2ff904287c2382b91d8ad4b9",
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "iad1::iad1::xntzr-1796520202459-5d164bbbf688"
+      }
+    },
+    {
+      "path": "/api/v1/tokens/2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo/pools",
+      "status": 200,
+      "bytes": 5876,
+      "headers": {
+        "age": "0",
+        "cache-control": "no-store",
+        "content-encoding": "br",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sun, 06 Dec 2026 01:23:23 GMT",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "server": "Vercel",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-request-id": "b07a1f98c6e031e8eb94d9ab",
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "iad1::iad1::xntzr-1796520203279-98a772f6577a"
+      }
+    },
+    {
+      "path": "/api/v1/tokens/not-a-mint/pools",
+      "status": 400,
+      "bytes": 151,
+      "headers": {
+        "age": "0",
+        "cache-control": "no-store",
+        "content-length": "151",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sun, 06 Dec 2026 01:23:24 GMT",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "server": "Vercel",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-request-id": "1f605db97b44c5193239f148",
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "iad1::iad1::w9gtj-1796520203984-81e97fd834cd"
+      }
+    },
+    {
+      "path": "/.env",
+      "status": 200,
+      "bytes": 635,
+      "headers": {
+        "accept-ranges": "bytes",
+        "access-control-allow-origin": "*",
+        "age": "363",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-disposition": "inline; filename=\"index.html\"",
+        "content-length": "635",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+        "content-type": "text/html; charset=utf-8",
+        "date": "Sun, 06 Dec 2026 01:23:24 GMT",
+        "etag": "\"1c81986914b04b9e069c5e506f702f3b\"",
+        "last-modified": "Sun, 06 Dec 2026 01:17:20 GMT",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "server": "Vercel",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-vercel-cache": "HIT",
+        "x-vercel-id": "iad1::89tmv-1796520204358-027e61742bf7"
+      }
+    },
+    {
+      "path": "/.git/config",
+      "status": 200,
+      "bytes": 635,
+      "headers": {
+        "accept-ranges": "bytes",
+        "access-control-allow-origin": "*",
+        "age": "364",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-disposition": "inline; filename=\"index.html\"",
+        "content-length": "635",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+        "content-type": "text/html; charset=utf-8",
+        "date": "Sun, 06 Dec 2026 01:23:24 GMT",
+        "etag": "\"1c81986914b04b9e069c5e506f702f3b\"",
+        "last-modified": "Sun, 06 Dec 2026 01:17:20 GMT",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "server": "Vercel",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-vercel-cache": "HIT",
+        "x-vercel-id": "iad1::6w66v-1796520204735-f60f0a794a5b"
+      }
+    }
+  ],
+  "assetsMatchLocalBuild": true,
+  "privateFileProbeBodies": "Both equal the SPA homepage",
+  "rangePrefixMatchesRepository": true,
+  "videoRepositorySha256": "f8b9e250d7e8ca276305f721474083ef9d7127b295ef9aab32ce13fbb0319f4b",
+  "fullVideoBody": "Unchanged from stage08 full-body verification; final build verified by Range, not a repeated full-body download or playback test",
+  "liveQuery": {
+    "source": "CoinGecko API",
+    "pools": 20,
+    "cacheState": "live",
+    "mintStatus": "verified",
+    "commitment": "finalized"
+  },
+  "limitations": "Terminal curl TLS handshake and Node ECONNRESET prevented final terminal probes. Browser full-video fetch exceeded tool evaluation time. Browser credentials-omit fetch verified resources and Range without disabling TLS."
+}

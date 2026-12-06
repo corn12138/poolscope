@@ -1,0 +1,10 @@
+{
+  "scope": "Controlled local blocking of dynamic chunks; page reload only after button action",
+  "queryMessage": "!This query did not completePage resources could not load. Reload the page to try again. Current results and imported files will be cleared.Reload page",
+  "noAutomaticReload": true,
+  "manualReload": true,
+  "comparison": {
+    "warning": "The comparison tool did not load. Check your connection and retry.Reload toolIf retrying still fails, reload the page. Current results and imported files will be cleared.Reload page",
+    "reloadButton": true
+  }
+}

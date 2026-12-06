@@ -1,0 +1,29 @@
+{
+  "scope": "Controlled fetch responses in local browser only; not a live provider incident",
+  "cancelled": {
+    "calls": 1,
+    "aborted": true,
+    "text": "Stopped waitingThe result is unknown; the server may have completed the query. You can retry manually.Try again"
+  },
+  "reducedMotionAnimation": "none",
+  "limited": {
+    "calls": 1,
+    "retry": "Retry in 5s",
+    "queryButtonsDisabled": true,
+    "requestId": "Request ID:controlled-local-test"
+  },
+  "expired": {
+    "calls": 1,
+    "retry": "Try again"
+  },
+  "comparisonChunkFailure": {
+    "method": "Local browser blocked only SnapshotComparison*.js, then unblocked it",
+    "visibleError": true,
+    "manualReloadToolRecoveredInputs": 2
+  },
+  "keyboard": {
+    "tabFromMint": "Analyze token button",
+    "focusOutline": "solid",
+    "enterTogglesComparison": true
+  }
+}

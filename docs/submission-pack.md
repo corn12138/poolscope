@@ -1,6 +1,6 @@
 # PoolScope — submission pack
 
-Status: public delivery preparation. Do not interpret these ready-to-paste fields
+Status: public app, source and narrated video delivered; final entry not submitted. Do not interpret these ready-to-paste fields
 as a submitted entry or a public X post.
 
 ## Links
@@ -8,6 +8,7 @@ as a submitted entry or a public X post.
 - Demo: https://poolscope-umber.vercel.app/?lang=en
 - Repository: https://github.com/corn12138/poolscope
 - Video: https://poolscope-umber.vercel.app/demo/
+- Reviewer guide: https://github.com/corn12138/poolscope/blob/main/docs/reviewer-guide.md
 - CI: https://github.com/corn12138/poolscope/actions/workflows/ci.yml
 - Track: https://superteam.fun/earn/listing/long-tail-analytics-data-and-media-with-coingecko-data/
 
@@ -33,7 +34,10 @@ prices or reserves; imported files cannot manufacture trusted verification.
 React/TypeScript and Go, CoinGecko Pro pool data, Helius mainnet RPC, exact decimal
 math, shared Redis caching/leases/quotas, and Vercel Services. Keys remain on the
 server. GitHub CI runs frontend/backend tests, container builds and full-history
-secret scans without provider credentials.
+secret scans without provider credentials. The initial JavaScript budget is 90 KiB
+gzip; validation and comparison modules load on demand. Untrusted text and JSON
+streams are bounded. Cancellation preserves uncertainty, and 429 responses offer
+a countdown with manual-only retries.
 
 ## Demonstration case
 
@@ -69,3 +73,13 @@ Code: https://github.com/corn12138/poolscope
 - Publish the required X post only on the user's explicit instruction.
 - Submit through the track listing only on the user's explicit instruction.
 - Save the actual confirmation/receipt. API access approval is not a project submission.
+
+## Submission facts — verified 5 December 2026
+
+- Official deadline: **15 December 2026, 23:59 UTC** (18:59 New York / 16 December 07:59 Beijing).
+- Internal target: **14 December, 07:00 New York / 20:00 Beijing**, leaving almost 36 hours.
+- Official checklist: https://faint-thicket-5vqq.here.now/start/index.html
+- Video: 130.838 seconds, English synthetic narration, captions, recorded application interaction.
+- Screenshot selection: `docs/evidence/stage9-public-home.png`, `stage9-public-research.png`, `stage9-public-mobile.png`.
+- Mandatory remaining external actions: X post tagging both accounts, then track submission and receipt.
+- No prize, production SLA, customer usage or reserve-audit claim is made.

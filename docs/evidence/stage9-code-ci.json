@@ -1,0 +1,15 @@
+{
+  "sourceCommit": "7d15c247205e7129a4e64ec2329dafcacb7f9577",
+  "url": "https://github.com/corn12138/poolscope/actions/runs/47591996325",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "secrets",
+      "conclusion": "success"
+    },
+    {
+      "name": "verify",
+      "conclusion": "success"
+    }
+  ]
+}

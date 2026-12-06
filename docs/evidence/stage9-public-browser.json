@@ -1,0 +1,19 @@
+{
+  "url": "https://poolscope-umber.vercel.app/?lang=en",
+  "initial": {
+    "scripts": [
+      {
+        "file": "index-BEUH7y5h.js",
+        "decodedBytes": 281478
+      }
+    ],
+    "width": 1440,
+    "scrollWidth": 1440
+  },
+  "mobile": {
+    "width": 390,
+    "scrollWidth": 390
+  },
+  "exportsDownloaded": true,
+  "source": "Actual anonymous public app interaction; no injected responses"
+}

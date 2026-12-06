@@ -1,0 +1,27 @@
+{
+  "scope": "Local production build with actual CoinGecko/RPC data; file rejection is a deliberate oversized local fixture",
+  "initialApiCalls": 1,
+  "comparison": {
+    "counts": "Shared pools 19Only in B 1Only in A 1",
+    "files": [
+      "sample.json",
+      "stage9-local-live.json"
+    ],
+    "apiCalls": 1,
+    "scripts": [
+      "index-D3AxW37j.js",
+      "model-DpDSaASl.js",
+      "SnapshotComparison-CkAU6l0j.js"
+    ]
+  },
+  "imports": {
+    "error": "The file exceeds 1 MiB and was not read. Choose one PoolScope JSON snapshot.",
+    "comparison": false,
+    "remainingFiles": [
+      "oversized.json",
+      "stage9-local-live.json"
+    ],
+    "width": 390,
+    "scrollWidth": 390
+  }
+}

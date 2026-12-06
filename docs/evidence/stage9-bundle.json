@@ -1,0 +1,16 @@
+{
+  "chunks": [
+    {
+      "file": "assets/index-BEUH7y5h.js",
+      "bytes": 281478,
+      "gzipBytes": 90412
+    }
+  ],
+  "gzipBytes": 90412,
+  "budgetBytes": 92160,
+  "passed": true,
+  "baselineGzipBytes": 116340,
+  "baselineSource": "53cb1ca",
+  "reductionPct": 22.29,
+  "measurement": "Node zlib default gzip; all static entry dependencies; excludes intentionally deferred chunks"
+}

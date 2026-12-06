@@ -1,0 +1,11 @@
+{
+  "deployment": "dpl_HiM2QXweH4XR2p2io6bqmegwkFW6",
+  "scope": "Bounded log query --since 20m --limit 100; not continuous monitoring",
+  "totalLogs": 4,
+  "levels": {
+    "info": 4,
+    "warning": 0,
+    "warn": 0,
+    "error": 0
+  }
+}

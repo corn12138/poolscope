@@ -1,0 +1,17 @@
+{
+  "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+  "fetchedAt": "2026-12-06T01:17:22.182477371Z",
+  "source": "CoinGecko API",
+  "cacheState": "live",
+  "sampleCount": 20,
+  "liquidityKnown": 19,
+  "priceKnown": 20,
+  "totalLiquidity": "28411147.3163",
+  "largestPool": "9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B",
+  "remainingLiquidity": "12137969.0328",
+  "remainingPct": "42.7226",
+  "medianPrice": "0.9999569429",
+  "comparable": true,
+  "screenedPoolAddresses": [],
+  "interpretation": "First-page observations only; not executable prices or verified reserves."
+}

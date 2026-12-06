@@ -9,9 +9,11 @@ source-attributed research brief that another person can reproduce.
 [Live workspace](https://poolscope-umber.vercel.app/?lang=en) ·
 [中文](https://poolscope-umber.vercel.app/?lang=zh) ·
 [Watch the demo](https://poolscope-umber.vercel.app/demo/) ·
+[Three-minute reviewer guide](docs/reviewer-guide.md) ·
 [Verification workflow](https://github.com/corn12138/poolscope/actions/workflows/ci.yml)
 
-The public workspace and **2:11 narrated video** are accessible without login. See the [release record](docs/阶段08-公开交付.md)
+The public workspace and **2:11 narrated video** are accessible without login. See the [current verification](docs/阶段09-性能安全与交互.md)
+and [video release record](docs/阶段08-公开交付.md)
 for deployment, anonymous access, video and CI evidence. Publication is separate
 from the final hackathon submission.
 
@@ -28,9 +30,9 @@ one large pool. No wallet connection, account or trading action is required.
 4. Export the JSON and English Markdown. Recompute the claims offline, or compare
    two exported observations locally.
 
-![English research workspace](docs/evidence/stage7-preview-home-en.png)
-![Evidence-backed research brief](docs/evidence/stage7-preview-result-en.png)
-![Mobile research brief](docs/evidence/stage7-preview-mobile-en.png)
+![English research workspace](docs/evidence/stage9-public-home.png)
+![Evidence-backed research brief](docs/evidence/stage9-public-research.png)
+![Mobile research brief](docs/evidence/stage9-public-mobile.png)
 
 ## Why this is useful
 
@@ -146,8 +148,13 @@ flowchart LR
   are short-lived HMACs. Only Vercel's canonical client-IP header is trusted there.
 - Redis failure returns 503 instead of falling back to per-instance cloud limits.
   Expiring ownership leases prevent old loads overwriting newer observations.
-- Bounded response sizes and timeouts; cancellation and late-response guards in
-  the client. Keys, provider URLs and upstream error bodies are not exported.
+- Bounded response sizes and timeouts; client JSON streams stop at 256 KiB, and
+  provider display metadata is bounded before caching. Keys, private RPC endpoints
+  and upstream error bodies are not exported.
+- Query cancellation preserves an unknown outcome. A 429 retry countdown applies
+  to every query entry point and never triggers an automatic retry.
+- Response validation loads alongside the first API request; comparison code loads
+  only when its panel is opened. CI enforces the initial JavaScript size budget.
 
 Vercel Services hosts Vite and Go on one origin. Secrets belong to server-side
 Production/Preview environment variables. Free-tier dependencies have no uptime
@@ -161,7 +168,8 @@ bash scripts/check.sh
 ```
 
 The suite includes Go vet/race, real Redis cross-instance/lease/quota tests,
-frontend contract/lifecycle tests, formatting, TypeScript, production build and
+frontend contract/lifecycle tests, formatting, TypeScript, production build,
+90 KiB gzip initial-JavaScript budget and
 npm audit. GitHub Actions also builds the container and scans Git history for
 secrets, without receiving provider keys. Actions are pinned to commit hashes.
 

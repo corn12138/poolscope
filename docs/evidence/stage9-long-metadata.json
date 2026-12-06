@@ -1,0 +1,22 @@
+{
+  "scope": "Controlled response fixture with maximum valid metadata lengths, actual rendered browser layout",
+  "lengths": {
+    "name": 300,
+    "symbol": 100,
+    "poolName": 300
+  },
+  "before": {
+    "configuredMobileWidth": 390,
+    "scrollWidth": 2518
+  },
+  "mobile": {
+    "width": 390,
+    "scrollWidth": 390,
+    "css": "http://127.0.0.1:18090/assets/index-D0YZ27nS.css",
+    "wrap": "anywhere"
+  },
+  "desktop": {
+    "width": 1440,
+    "scrollWidth": 1440
+  }
+}
