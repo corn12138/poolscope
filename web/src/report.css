@@ -32,11 +32,20 @@
   justify-content: space-between;
   align-items: center;
   margin: 25px 0 22px;
+  gap: 16px;
 }
 .asset-title {
   display: flex;
   gap: 12px;
   align-items: center;
+  min-width: 0;
+}
+.asset-title > div {
+  min-width: 0;
+}
+.asset-header > button,
+.token-icon {
+  flex-shrink: 0;
 }
 .token-icon {
   display: grid;
@@ -54,6 +63,7 @@
   font-size: 21px;
   margin: 0 0 4px;
   font-weight: 550;
+  overflow-wrap: anywhere;
 }
 .asset-title h2 > span {
   color: var(--muted);
@@ -164,7 +174,12 @@
   color: #627b67;
   margin-right: 12px;
 }
+.bar-row > div:first-child > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .bar-row strong {
+  flex-shrink: 0;
   font:
     11px ui-monospace,
     monospace;
