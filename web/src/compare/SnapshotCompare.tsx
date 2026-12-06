@@ -47,6 +47,15 @@ export function SnapshotCompare() {
           <button className="secondary" onClick={() => void load()}>
             {t("重新加载工具")}
           </button>
+          <p>
+            {t("如果重试仍失败，请重新加载页面。当前结果和已导入文件将清空。")}
+          </p>
+          <button
+            className="secondary"
+            onClick={() => window.location.reload()}
+          >
+            {t("重新加载页面")}
+          </button>
         </div>
       ) : (
         <p className="comparison-note" role="status">

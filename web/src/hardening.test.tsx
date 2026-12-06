@@ -171,3 +171,17 @@ it("focuses invalid input and opens the comparison from the shortcut", async () 
     await screen.findByLabelText("快照 A · 较早基线", { selector: "input" }),
   ).toBeVisible();
 });
+
+it("distinguishes a missing deployment chunk from a provider failure", async () => {
+  vi.doMock("./model", () => {
+    throw new Error("Missing deployment asset");
+  });
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({})));
+  try {
+    await expect(
+      fetchReport({ mode: "demo" }, new AbortController().signal),
+    ).rejects.toMatchObject({ code: "ASSET_LOAD" });
+  } finally {
+    vi.doUnmock("./model");
+  }
+});

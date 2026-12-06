@@ -23,7 +23,13 @@ export async function fetchReport(
   // visitors who only read the landing page need no schema runtime.
   const [response, { reportSchema }] = await Promise.all([
     fetch(path, { signal, headers: { Accept: "application/json" } }),
-    import("./model"),
+    import("./model").catch(() => {
+      throw new QueryError(
+        "页面资源加载失败，请重新加载页面后再试。当前结果和已导入文件将清空。",
+        "",
+        "ASSET_LOAD",
+      );
+    }),
   ]);
   const requestId = response.headers.get("X-Request-ID") ?? "";
   const retryAt =

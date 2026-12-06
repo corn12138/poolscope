@@ -58,12 +58,22 @@ export function QueryFeedback({
           </code>
         )}
       </div>
-      <button className="secondary" onClick={retry} disabled={cooldown > 0}>
+      <button
+        className="secondary"
+        onClick={
+          state.error.code === "ASSET_LOAD"
+            ? () => window.location.reload()
+            : retry
+        }
+        disabled={cooldown > 0}
+      >
         {cooldown > 0
           ? locale === "en"
             ? `Retry in ${cooldown}s`
             : `${cooldown} 秒后可重试`
-          : t("重新查询")}
+          : state.error.code === "ASSET_LOAD"
+            ? t("重新加载页面")
+            : t("重新查询")}
       </button>
       {cooldown > 0 && <p>{t("等待后可手动重试，不会自动请求。")}</p>}
     </section>

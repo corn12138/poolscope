@@ -1,6 +1,11 @@
 // Original API and imported-file messages remain intact in exported evidence.
 // This dictionary changes presentation only; it never infers a chain outcome.
 export const runtimeMessages: Record<string, string> = {
+  "页面资源加载失败，请重新加载页面后再试。当前结果和已导入文件将清空。":
+    "Page resources could not load. Reload the page to try again. Current results and imported files will be cleared.",
+  "如果重试仍失败，请重新加载页面。当前结果和已导入文件将清空。":
+    "If retrying still fails, reload the page. Current results and imported files will be cleared.",
+  重新加载页面: "Reload page",
   停止等待: "Stop waiting",
   已停止等待: "Stopped waiting",
   "结果未知；服务器可能已完成查询。你可以手动重新查询。":
