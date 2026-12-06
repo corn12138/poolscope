@@ -1,6 +1,16 @@
 // Original API and imported-file messages remain intact in exported evidence.
 // This dictionary changes presentation only; it never infers a chain outcome.
 export const runtimeMessages: Record<string, string> = {
+  停止等待: "Stop waiting",
+  已停止等待: "Stopped waiting",
+  "结果未知；服务器可能已完成查询。你可以手动重新查询。":
+    "The result is unknown; the server may have completed the query. You can retry manually.",
+  "等待后可手动重试，不会自动请求。":
+    "Retry manually when the wait ends. No automatic request will be sent.",
+  "对比工具加载未完成，请检查网络后重试。":
+    "The comparison tool did not load. Check your connection and retry.",
+  重新加载工具: "Reload tool",
+  "正在加载本地对比工具…": "Loading the local comparison tool…",
   "查询超时，结果未知。可以重新查询，不代表链上操作失败。":
     "The query timed out; the result is unknown. Retry the query; this does not mean an on-chain operation failed.",
   "网络连接失败，请检查网络后重试。":

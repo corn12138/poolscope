@@ -8,4 +8,5 @@ cd "$PROJECT_ROOT/web"
 npm run format:check
 npm test
 npm run build
+node ../scripts/check-bundle.mjs
 npm audit --audit-level=high

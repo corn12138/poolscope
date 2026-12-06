@@ -29,6 +29,16 @@ SLA. Cached data retains its original retrieval time; stale and unknown states
 remain visible. Local imports are unsigned observations, stay in the browser,
 and do not create trusted RPC badges.
 
+Display metadata is bounded before shared caching: names at 300 UTF-16 code
+units, symbols and DEX identifiers at 100. The browser independently validates
+these limits, caps decoded JSON responses at 256 KiB, and rejects non-JSON bodies.
+Imported snapshots remain limited to 1 MiB and 20 pools. Markdown exports escape
+provider text; external source links use fixed trusted hosts.
+
+Client-side retry countdowns improve usability; authoritative quotas remain on
+the server. Cancelling client waiting cannot reverse upstream work already done.
+These controls and automated checks are not a third-party security audit.
+
 ## Reporting
 
 Use this repository's private vulnerability reporting feature when available.

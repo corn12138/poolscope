@@ -1,4 +1,4 @@
-import { EXAMPLE_MINT } from "./model";
+import { EXAMPLE_MINT } from "./address";
 import { useI18n } from "./i18n/I18n";
 
 export const PYUSD_MINT = "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo";

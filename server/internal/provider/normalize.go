@@ -3,6 +3,7 @@ package provider
 import (
 	"encoding/json"
 	"poolscope/internal/domain"
+	"unicode/utf8"
 )
 
 type relationship struct {
@@ -43,6 +44,9 @@ func normalize(body []byte, mint string) (domain.Report, error) {
 	}
 	for _, v := range e.Included {
 		if v.ID == "solana_"+mint {
+			if !boundedText(v.Attributes.Name, 300) || !boundedText(v.Attributes.Symbol, 100) {
+				return r, invalidData()
+			}
 			r.Name = v.Attributes.Name
 			r.Symbol = v.Attributes.Symbol
 		}
@@ -64,6 +68,10 @@ func normalize(body []byte, mint string) (domain.Report, error) {
 		default:
 			continue
 		}
+		// Bound display metadata before it enters shared storage or client exports.
+		if !boundedText(a.Name, 300) || !boundedText(v.Relationships["dex"].Data.ID, 100) {
+			return r, invalidData()
+		}
 		seen[a.Address] = true
 		r.Pools = append(r.Pools, domain.Pool{Address: a.Address, Name: a.Name, Dex: v.Relationships["dex"].Data.ID, PriceUSD: domain.DecimalString(price), LiquidityUSD: domain.DecimalString(a.Reserve), Volume24hUSD: domain.DecimalString(a.Volume.H24)})
 	}
@@ -78,4 +86,19 @@ func normalize(body []byte, mint string) (domain.Report, error) {
 
 func invalidData() error {
 	return domain.NewError("UPSTREAM_SCHEMA", "数据源返回了无法可靠解释的数据，请稍后重试。", 502)
+}
+
+func boundedText(value string, maxUnits int) bool {
+	// JavaScript schema limits count UTF-16 code units; astral symbols use two.
+	units := 0
+	for _, r := range value {
+		units++
+		if r > 0xffff {
+			units++
+		}
+		if units > maxUnits {
+			return false
+		}
+	}
+	return utf8.ValidString(value)
 }

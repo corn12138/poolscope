@@ -1,10 +1,12 @@
-import { reportSchema, type Query, type Report } from "./model";
+import type { Query, Report } from "./model";
+import { readResponse, retryDeadline } from "./response";
 
 export class QueryError extends Error {
   constructor(
     message: string,
     public requestId = "",
     public code = "UNKNOWN",
+    public retryAt = 0,
   ) {
     super(message);
   }
@@ -17,19 +19,26 @@ export async function fetchReport(
     query.mode === "demo"
       ? "/api/v1/demo"
       : `/api/v1/tokens/${encodeURIComponent(query.mint)}/pools`;
-  const response = await fetch(path, {
-    signal,
-    headers: { Accept: "application/json" },
-  });
+  // Start both together: validation must not add a network waterfall, while
+  // visitors who only read the landing page need no schema runtime.
+  const [response, { reportSchema }] = await Promise.all([
+    fetch(path, { signal, headers: { Accept: "application/json" } }),
+    import("./model"),
+  ]);
   const requestId = response.headers.get("X-Request-ID") ?? "";
+  const retryAt =
+    response.status === 429
+      ? retryDeadline(response.headers.get("Retry-After"))
+      : 0;
   let body: unknown;
   try {
-    body = await response.json();
+    body = await readResponse(response);
   } catch {
     throw new QueryError(
       "服务返回了无法解析的响应，请稍后重试。",
       requestId,
       "INVALID_RESPONSE",
+      retryAt,
     );
   }
   if (!response.ok) {
@@ -39,7 +48,8 @@ export async function fetchReport(
       error &&
       typeof error === "object" &&
       "message" in error &&
-      typeof error.message === "string"
+      typeof error.message === "string" &&
+      error.message.length <= 500
     ) {
       throw new QueryError(
         error.message,
@@ -47,9 +57,15 @@ export async function fetchReport(
         "code" in error && typeof error.code === "string"
           ? error.code
           : "UNKNOWN",
+        retryAt,
       );
     }
-    throw new QueryError("查询未完成，请稍后重试。", requestId);
+    throw new QueryError(
+      "查询未完成，请稍后重试。",
+      requestId,
+      "UNKNOWN",
+      retryAt,
+    );
   }
   const result = reportSchema.safeParse(body);
   if (!result.success)

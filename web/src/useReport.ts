@@ -1,20 +1,26 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fetchReport, QueryError } from "./api";
 import type { Query, Report } from "./model";
+import { useCooldown } from "./useCooldown";
 
-type State =
+export type QueryState =
   | { status: "idle" }
+  | { status: "cancelled" }
   | { status: "loading"; query: Query }
   | { status: "success"; report: Report }
   | { status: "error"; error: QueryError };
 
 export function useReport() {
-  const [state, setState] = useState<State>({ status: "idle" });
+  const [state, setState] = useState<QueryState>({ status: "idle" });
+  const [retryAt, setRetryAt] = useState(0);
+  const retryUntil = useRef(0);
+  const cooldown = useCooldown(retryAt);
   const current = useRef<{
     id: number;
     controller?: AbortController;
     pending?: boolean;
     key?: string;
+    timer?: number;
   }>({
     id: 0,
   });
@@ -23,16 +29,21 @@ export function useReport() {
     () => () => {
       current.current.id++;
       current.current.controller?.abort();
+      window.clearTimeout(current.current.timer);
     },
     [],
   );
 
   const run = useCallback(async (query: Query) => {
+    // Guard the shared action as well as buttons: Enter and other query entry
+    // points must respect the same server-provided retry window.
+    if (Date.now() < retryUntil.current) return;
     const key = query.mode === "demo" ? "demo" : query.mint;
     // Repeated clicks on one in-flight query should not restart the deadline
     // or consume another quota slot. A different mint still replaces it.
     if (current.current.pending && current.current.key === key) return;
     current.current.controller?.abort();
+    window.clearTimeout(current.current.timer);
     const id = ++current.current.id;
     const controller = new AbortController();
     current.current.controller = controller;
@@ -45,6 +56,7 @@ export function useReport() {
       timedOut = true;
       controller.abort();
     }, 12_000);
+    current.current.timer = timer;
     try {
       const report = await fetchReport(query, controller.signal);
       // Aborting fetch is insufficient if a transport or test double has already
@@ -53,6 +65,10 @@ export function useReport() {
     } catch (error) {
       if (id !== current.current.id) return;
       if (controller.signal.aborted && !timedOut) return;
+      if (error instanceof QueryError && error.retryAt > Date.now()) {
+        retryUntil.current = error.retryAt;
+        setRetryAt(error.retryAt);
+      }
       setState({
         status: "error",
         error: timedOut
@@ -67,11 +83,19 @@ export function useReport() {
       });
     } finally {
       window.clearTimeout(timer);
+      controller.abort();
       if (id === current.current.id) current.current.pending = false;
     }
   }, []);
   const retry = useCallback(() => {
     if (last.current) void run(last.current);
   }, [run]);
-  return { state, run, retry };
+  const cancel = useCallback(() => {
+    current.current.id++;
+    current.current.pending = false;
+    current.current.controller?.abort();
+    window.clearTimeout(current.current.timer);
+    setState({ status: "cancelled" });
+  }, []);
+  return { state, run, retry, cancel, cooldown };
 }

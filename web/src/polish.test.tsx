@@ -86,6 +86,7 @@ describe("bilingual research workflow", () => {
     vi.stubGlobal("fetch", fetch);
     render(<App />);
     fireEvent.click(screen.getByText("快照对比"));
+    await screen.findByLabelText("快照 A · 较早基线", { selector: "input" });
     for (const [label, name, data] of [
       ["快照 A · 较早基线", "a.json", snapshot()],
       [

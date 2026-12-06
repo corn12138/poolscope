@@ -1,7 +1,8 @@
 import { I18nProvider, LanguageSwitch, useI18n } from "./i18n/I18n";
-import { useState, type FormEvent } from "react";
-import { EXAMPLE_MINT, validMint } from "./model";
+import { useRef, useState, type FormEvent } from "react";
+import { EXAMPLE_MINT, validMint } from "./address";
 import { useReport } from "./useReport";
+import { QueryFeedback } from "./QueryFeedback";
 import { ReportView } from "./ReportView";
 import { ExampleCards, PYUSD_MINT } from "./ExampleCards";
 import { SnapshotCompare } from "./compare/SnapshotCompare";
@@ -19,7 +20,8 @@ function Workspace() {
 
   const [mint, setMint] = useState("");
   const [validation, setValidation] = useState("");
-  const { state, run, retry } = useReport();
+  const { state, run, retry, cancel, cooldown } = useReport();
+  const input = useRef<HTMLInputElement>(null);
   function selectMint(value: string) {
     setMint(value);
     setValidation("");
@@ -30,6 +32,7 @@ function Workspace() {
     const value = mint.trim();
     if (!validMint(value)) {
       setValidation("请输入有效的 Solana mint 地址，不是代币名称或交易签名。");
+      input.current?.focus();
       return;
     }
     setValidation("");
@@ -94,6 +97,7 @@ function Workspace() {
                   <span aria-hidden="true">⌕</span>
                   <input
                     id="mint"
+                    ref={input}
                     value={mint}
                     onChange={(e) => {
                       setMint(e.target.value);
@@ -106,7 +110,11 @@ function Workspace() {
                     aria-describedby={validation ? "mint-error" : "mint-help"}
                   />
                 </div>
-                <button className="primary" type="submit">
+                <button
+                  className="primary"
+                  type="submit"
+                  disabled={cooldown > 0}
+                >
                   {state.status === "loading" ? t("查询中…") : t("分析代币")}{" "}
                   <span>↗</span>
                 </button>
@@ -123,6 +131,7 @@ function Workspace() {
                 <div>
                   <button
                     type="button"
+                    disabled={cooldown > 0}
                     className="text-button"
                     onClick={() => selectMint(PYUSD_MINT)}
                   >
@@ -130,6 +139,7 @@ function Workspace() {
                   </button>
                   <button
                     type="button"
+                    disabled={cooldown > 0}
                     className="text-button"
                     onClick={() => {
                       selectMint(EXAMPLE_MINT);
@@ -140,6 +150,7 @@ function Workspace() {
                   <span className="divider">/</span>
                   <button
                     type="button"
+                    disabled={cooldown > 0}
                     className="text-button muted"
                     onClick={() => {
                       setValidation("");
@@ -148,14 +159,26 @@ function Workspace() {
                   >
                     {t("查看模拟样本")}
                   </button>
-                  <a className="text-button" href="#snapshot-compare">
+                  <a
+                    className="text-button"
+                    href="#snapshot-compare"
+                    onClick={() => {
+                      const panel = document.getElementById(
+                        "snapshot-compare",
+                      ) as HTMLDetailsElement | null;
+                      if (panel) {
+                        panel.open = true;
+                        panel.querySelector("summary")?.focus();
+                      }
+                    }}
+                  >
                     {t("对比已导出快照 ↓")}
                   </a>
                 </div>
               </div>
             </form>
           </section>
-          <div aria-live="polite" aria-busy={state.status === "loading"}>
+          <div>
             {state.status === "idle" && (
               <section className="empty-start guided-start">
                 <span className="eyebrow">START WITH A QUESTION</span>
@@ -164,33 +187,12 @@ function Workspace() {
                 <ExampleCards onSelect={selectMint} />
               </section>
             )}
-            {state.status === "loading" && (
-              <section className="loading-state" role="status">
-                <span className="spinner" />
-                <h2>{t("正在获取池子数据")}</h2>
-                <p>
-                  {t(
-                    "正在核对目标代币与池子关系，请稍候。可以提交另一个地址。",
-                  )}
-                </p>
-              </section>
-            )}
-            {state.status === "error" && (
-              <section className="error-state" role="alert">
-                <span className="status-icon">!</span>
-                <h2>{t("这次查询未完成")}</h2>
-                <p>{t(state.error.message)}</p>
-                {state.error.requestId && (
-                  <code>
-                    {t("请求编号：")}
-                    {state.error.requestId}
-                  </code>
-                )}
-                <button className="secondary" onClick={retry}>
-                  {t("重新查询")}
-                </button>
-              </section>
-            )}
+            <QueryFeedback
+              state={state}
+              retry={retry}
+              cancel={cancel}
+              cooldown={cooldown}
+            />
           </div>
           {state.status === "success" && (
             <ReportView report={state.report} onRefresh={retry} />
